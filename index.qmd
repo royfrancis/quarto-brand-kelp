@@ -1,0 +1,25 @@
+---
+title: kelp
+subtitle: "A Quarto brand extension"
+format: html
+---
+
+## Overview
+
+Kelp is a Quarto brand extension that provides a shared look for Quarto projects: deep teal, cool slate neutrals, warm amber highlights and geometric typography, with light and dark modes. It is defined as a [brand.yml](https://posit-dev.github.io/brand-yml/) extension and applies to HTML documents, websites and presentations.
+
+## Quick start
+
+Run in the root of a Quarto project (a `_quarto.yml` file is required):
+
+```bash
+quarto add royfrancis/quarto-kelp
+```
+
+Remove any local `_brand.yml` from the project. Quarto applies the brand from the extension automatically.
+
+To get later changes, update the extension:
+
+```bash
+quarto update royfrancis/quarto-kelp
+```

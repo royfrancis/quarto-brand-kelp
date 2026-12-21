@@ -1,0 +1,1 @@
+window.kelp = () => ({ id: "kelp" });

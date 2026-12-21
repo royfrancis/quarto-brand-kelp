@@ -1,0 +1,975 @@
+---
+title: "Quarto"
+author: "Roy Francis"
+description: "This document showcases some of Quarto's built-in capabilities and demonstrates the brand, styles, and usage."
+format: html
+---
+
+This is a [Quarto](https://quarto.org/) document.
+
+## Text formatting
+
+### Headings
+
+```
+## Level 2 heading
+### Level 3 heading
+#### Level 4 heading
+##### Level 5 heading
+###### Level 6 heading
+```
+
+### Character sizes
+
+Custom text sizes are provided by this template.
+
+|Markdown|Rendered|
+|---|---|
+|`[Largest text]{.largest}`|[Largest text]{.largest}|
+|`[Larger text]{.larger}`|[Larger text]{.larger}|
+|`[Large text]{.large}`|[Large text]{.large}|
+|Normal text |Normal text|
+|`[Small text]{.small}`|[Small text]{.small}|
+|`[Smaller text]{.smaller}`|[Smaller text]{.smaller}|
+|`[Smallest text]{.smallest}`|[Smallest text]{.smallest}|
+
+### Character styles
+
+|Markdown|Rendered|
+|---|---|
+|`__Bold text__`|__Bold text__|
+|`_Italic text_`|_Italic text_|
+|`~~Strikethrough~~`|~~Strikethrough~~|
+|`H~2~O`|H~2~O|
+|`x^2^`|x^2^|
+|`--`|--|
+|`---`|---|
+|`[link](https://example.com/)`|[link](https://example.com/)|
+|`{{{< kbd Shift-Ctrl-P >}}}`|{{< kbd Shift-Ctrl-P >}}|
+
+### Blockquote
+
+```
+> This is a block quote. This
+> paragraph has two lines.
+>
+> 1. This is a list inside a block quote.
+> 2. Second item.
+```
+
+> This is a block quote. This paragraph has two lines.
+>
+> 1.  This is a list inside a block quote.
+> 2.  Second item.
+
+### Line block
+
+A line block preserves spaces and line breaks.
+
+```
+| This
+|     block
+|          preserves
+|                   formatting
+```
+
+| This
+|     block
+|          preserves
+|                   formatting
+
+### Rule
+
+A horizontal line can be created using three or more `*` or `-`.
+
+`***`
+
+------------------------------------------------------------------------
+
+### Footnote
+
+An example of a footnote reference.[^1]
+
+[^1]: That reference refers to this footnote.
+
+### Aside
+
+`[This content lives in the right margin]{.aside}`
+
+[This content lives in the right margin]{.aside}
+
+### Buttons
+
+Here is how buttons are defined:
+
+`[button]{.btn}`  [button]{.btn}  
+`[button]{.btn .btn-primary}`  [button]{.btn .btn-primary}  
+`[button]{.btn .btn-secondary}`  [button]{.btn .btn-secondary}  
+`[button]{.btn .btn-tertiary}`  [button]{.btn .btn-tertiary}  
+
+Button sizes
+
+`[button]{.btn .btn-xs}`  [button]{.btn .btn-xs}  
+`[button]{.btn .btn-sm}`  [button]{.btn .btn-sm}  
+`[button]{.btn}`  [button]{.btn}  
+`[button]{.btn .btn-lg}`  [button]{.btn .btn-lg}  
+
+Links inside buttons
+
+`[[link](https://example.com/)]{.btn}`  [[link](https://example.com/)]{.btn}  
+`[[link](https://example.com/)]{.btn .btn-primary}`  [[link](https://example.com/)]{.btn .btn-primary}  
+`[[link](https://example.com/)]{.btn .btn-secondary}`  [[link](https://example.com/)]{.btn .btn-secondary}  
+`[[link](https://example.com/)]{.btn .btn-tertiary}`  [[link](https://example.com/)]{.btn .btn-tertiary}  
+
+### Badge
+
+Here is how badges are defined:
+
+`[badge]{.badge}`  [badge]{.badge}  
+`[badge]{.badge .badge-primary}`  [badge]{.badge .badge-primary}  
+`[badge]{.badge .badge-secondary}`  [badge]{.badge .badge-secondary}  
+`[badge]{.badge .badge-tertiary}`  [badge]{.badge .badge-tertiary}  
+
+Links inside badges.
+
+`[[link](https://example.com/)]{.badge .badge-primary}`  [[link](https://example.com/)]{.badge .badge-primary}  
+`[[link](https://example.com/)]{.badge .badge-secondary}`  [[link](https://example.com/)]{.badge .badge-secondary}  
+`[[link](https://example.com/)]{.badge .badge-tertiary}`  [[link](https://example.com/)]{.badge .badge-tertiary}  
+
+## Code formatting
+
+Verbatim code is text formatted in a monospaced font and intended to be read as code. Inline verbatim code is enclosed in backticks, so `` `date()` `` renders as `date()`.
+
+Verbatim code can also be placed in fenced code blocks.
+
+````
+```
+date()
+```
+````
+
+```
+date()
+```
+
+Source code, that is, code that is syntax-highlighted or executed in a Quarto document, is not covered here in this document.
+
+## Lists
+
+### Unordered
+
+Unordered lists are created using dashes.
+
+::: {.grid}
+::: {.g-col-6}
+
+```
+- Bullet 1
+- Bullet 2
+  - Sub-bullet 2.1
+  - Sub-bullet 2.2
+- Bullet 3
+```
+
+:::
+::: {.g-col-6}
+
+- Bullet 1
+- Bullet 2
+  - Sub-bullet 2.1
+  - Sub-bullet 2.2
+- Bullet 3
+
+:::
+:::
+
+### Ordered
+
+Ordered lists are created using numbers.
+
+::: {.grid}
+::: {.g-col-6}
+
+```
+1. Point 1
+2. Point 2
+3. Point 3
+```
+
+:::
+::: {.g-col-6}
+
+1. Point 1
+2. Point 2
+3. Point 3
+
+:::
+:::
+
+### Multiple lists
+
+::: {.grid}
+::: {.g-col-6}
+
+```
+::: {}
+1. Point 1
+2. Point 2
+:::
+
+::: {}
+1. Point 1
+2. Point 2
+:::
+```
+
+:::
+::: {.g-col-6}
+
+::: {}
+1. Point 1
+2. Point 2
+:::
+
+::: {}
+1. Point 1
+2. Point 2
+:::
+
+:::
+:::
+
+## Bootstrap
+
+[Bootstrap](https://getbootstrap.com/docs/5.0/utilities/text/) provides many built-in utility classes. Here are some examples:
+
+`[lOwerCase]{.text-lowercase}`  [lOwerCase]{.text-lowercase}  
+`[lOwerCase]{.text-uppercase}`  [lOwerCase]{.text-uppercase}  
+`[lOwerCase]{.text-capitalize}`  [lOwerCase]{.text-capitalize}  
+`[lOwerCase]{.fs-2}`  [lOwerCase]{.fs-2}  
+`[lOwerCase]{.fw-bold}`  [lOwerCase]{.fw-bold}  
+`[lOwerCase]{.fw-bolder}`  [lOwerCase]{.fw-bolder}  
+`[lOwerCase]{.fw-light}`  [lOwerCase]{.fw-light}  
+`[lOwerCase]{.fw-lighter}`  [lOwerCase]{.fw-lighter}  
+`[lOwerCase]{.fst-italic}`  [lOwerCase]{.fst-italic}  
+`[lOwerCase]{.text-muted}`  [lOwerCase]{.text-muted}  
+`[lOwerCase]{.text-decoration-underline}`  [lOwerCase]{.text-decoration-underline}  
+`[lOwerCase]{.text-decoration-line-through}`  [lOwerCase]{.text-decoration-line-through}  
+
+## Images
+
+Images can be inserted using Markdown or HTML. In Markdown, Quarto attributes can control image properties. With the project's `lightbox: auto` setting, clicking an image opens it in a lightbox.
+
+### Using Markdown
+
+Using regular Markdown.
+
+```
+![](assets/image.webp)
+```
+
+![](assets/image.webp)
+
+By default, an image uses its actual size, constrained by the available width. You can change its displayed dimensions as shown below.
+
+```
+![This is a caption](assets/image.webp){width=30%}
+```
+
+![This is a caption](assets/image.webp){width="30%"}
+
+This image is now 30% of the available width.
+
+#### Figure layout
+
+```
+::: {#fig-mylabel layout-ncol=2}
+![Caption for figure 1](assets/image.webp){width="40%" fig-align="center"}
+
+![Caption for figure 2](assets/image.webp){width="40%" fig-align="center"}
+
+These figures are interesting.
+:::
+```
+
+::: {#fig-mylabel layout-ncol="2"}
+![Caption for figure 1](assets/image.webp){width="40%" fig-align="center"}
+
+![Caption for figure 2](assets/image.webp){width="40%" fig-align="center"}
+
+These figures are interesting.
+:::
+
+More figure options and layouts are described [here](https://quarto.org/docs/authoring/figures.html). Cross-referencing is described [here](https://quarto.org/docs/authoring/cross-references.html).
+
+Here are some [Bootstrap](https://getbootstrap.com/docs/5.0/utilities/shadows/) styles:
+
+`![](assets/image.webp){width="20%" class="shadow-sm rounded"}`
+
+![](assets/image.webp){width="20%" class="shadow-sm rounded"}
+
+`![](assets/image.webp){width="20%" class="shadow rounded"}`
+
+![](assets/image.webp){width="20%" class="shadow rounded"}
+
+`![](assets/image.webp){width="20%" class="shadow-lg rounded-pill"}`
+
+![](assets/image.webp){width="20%" class="shadow-lg rounded-pill"}
+
+### Using HTML
+
+The image below is displayed at 30% width.\
+`<img src="assets/image.webp" style="width:30%;"/>`
+
+<img src="assets/image.webp" style="width:30%;"/>
+
+For more information on figures, see [here](https://quarto.org/docs/authoring/figures.html). Images generated through code are not covered here.
+
+## Math expressions
+
+Some examples of rendering equations.
+
+::: {.grid}
+::: {.g-col-6}
+
+```
+$e^{i\pi} + 1 = 0$
+```
+
+:::
+::: {.g-col-6}
+
+$e^{i\pi} + 1 = 0$
+
+:::
+:::
+
+::: {.grid}
+::: {.g-col-6}
+
+```
+$$\frac{E \times X^2 \prod I}{2+7} = 432$$
+```
+
+:::
+::: {.g-col-6}
+
+$$\frac{E \times X^2 \prod I}{2+7} = 432$$
+
+:::
+:::
+
+::: {.grid}
+::: {.g-col-6}
+
+```
+$$\sum_{i=1}^n X_i$$
+```
+
+:::
+::: {.g-col-6}
+
+$$\sum_{i=1}^n X_i$$
+
+:::
+:::
+
+::: {.grid}
+::: {.g-col-6}
+
+```
+$$\int_0^{2\pi} \sin x~dx$$
+```
+
+:::
+::: {.g-col-6}
+
+$$\int_0^{2\pi} \sin x~dx$$
+
+:::
+:::
+
+::: {.grid}
+::: {.g-col-6}
+
+```
+$\left( \sum_{i=1}^{n}{i} \right)^2 = \left( \frac{n(n+1)}{2}\right)^2 = \frac{n^2(n+1)^2}{4}$
+```
+
+:::
+::: {.g-col-6}
+
+$\left( \sum_{i=1}^{n}{i} \right)^2 = \left( \frac{n(n+1)}{2}\right)^2 = \frac{n^2(n+1)^2}{4}$
+
+:::
+:::
+
+::: {.grid}
+::: {.g-col-6}
+
+```
+$$\begin{aligned} X &\sim \mathrm{N}(0,1), \quad Y \sim \chi^2_{n-p}, \quad X \perp Y\\ R &\equiv \frac{X}{\sqrt{Y/(n-p)}} \sim t_{n-p} \end{aligned}$$
+```
+
+:::
+::: {.g-col-6}
+
+$$\begin{aligned} X &\sim \mathrm{N}(0,1), \quad Y \sim \chi^2_{n-p}, \quad X \perp Y\\ R &\equiv \frac{X}{\sqrt{Y/(n-p)}} \sim t_{n-p} \end{aligned}$$
+
+:::
+:::
+
+::: {.grid}
+::: {.g-col-6}
+
+```
+$$\begin{aligned} \mu &= \mathbb{E}[X], \quad k > 0,\\ P(|X-\mu| > k) &= P(|X-\mu|^2 > k^2)\\ &\leq \frac{\mathbb{E}[|X-\mu|^2]}{k^2}\\ &= \frac{\mathrm{Var}(X)}{k^2} \end{aligned}$$
+```
+
+:::
+::: {.g-col-6}
+
+$$\begin{aligned} \mu &= \mathbb{E}[X], \quad k > 0,\\ P(|X-\mu| > k) &= P(|X-\mu|^2 > k^2)\\ &\leq \frac{\mathbb{E}[|X-\mu|^2]}{k^2}\\ &= \frac{\mathrm{Var}(X)}{k^2} \end{aligned}$$
+
+:::
+:::
+
+## Tables
+
+
+For simple cases, tables can be manually created in Markdown.
+
+::: {.grid}
+::: {.g-col-7}
+
+```
+|speed|dist|
+|-----|----|
+|4    |   2|
+|4    |  10|
+|7    |   4|
+```
+
+:::
+::: {.g-col-5}
+
+| speed | dist |
+|-------|------|
+| 4     | 2    |
+| 4     | 10   |
+| 7     | 4    |
+
+:::
+:::
+
+Table captions and numbering can be added as follows:
+
+::: {.grid}
+::: {.g-col-7}
+
+```
+|speed|dist|
+|-----|----|
+|4    |   2|
+|4    |  10|
+|7    |   4|
+
+: These are exciting results. {#tbl-mylabel}
+```
+
+:::
+::: {.g-col-5}
+
+| speed | dist |
+|-------|------|
+| 4     | 2    |
+| 4     | 10   |
+| 7     | 4    |
+
+: These are exciting results. {#tbl-mylabel}
+
+:::
+:::
+
+Tables can also be generated through code, which is not covered here.
+
+### Margin table
+
+A table placed in the margin.
+
+```
+::: {.column-margin}
+
+| speed | dist |
+|-------|------|
+| 4     | 2    |
+| 4     | 10   |
+| 7     | 4    |
+
+:::
+```
+
+::: {.column-margin}
+
+| speed | dist |
+|-------|------|
+| 4     | 2    |
+| 4     | 10   |
+| 7     | 4    |
+
+:::
+
+See the [tables documentation](https://quarto.org/docs/authoring/tables.html) for more information.
+
+### Cross-referencing
+
+Figures and tables can be numbered by adding an identifier beginning with `fig-` or `tbl-`, such as `{#tbl-mylabel}`. Reference it with `@tbl-mylabel`, which renders as @tbl-mylabel.
+
+## Icons
+
+### Bootstrap Icons
+
+[Bootstrap Icons](https://icons.getbootstrap.com) are available in Quarto HTML documents that use a Bootstrap-based theme. The Quarto [bsicons](https://github.com/shafayetShafee/bsicons) extension provides a shortcode interface.
+
+
+`<i class="bi bi-lightbulb-fill"></i>`  <i class="bi bi-lightbulb-fill"></i>  
+`<i class="bi bi-exclamation-circle-fill"></i>`  <i class="bi bi-exclamation-circle-fill"></i>  
+`<i class="bi bi-clipboard2-check-fill"></i>`  <i class="bi bi-clipboard2-check-fill"></i>  
+`<i class="bi bi-chat-fill"></i>`  <i class="bi bi-chat-fill"></i>  
+`<i class="bi bi-laptop-fill"></i>`  <i class="bi bi-laptop-fill"></i>  
+`<i class="bi bi-cloud-fill"></i>`  <i class="bi bi-cloud-fill"></i>  
+`<i class="bi bi-github"></i>`  <i class="bi bi-github"></i>  
+
+## Callouts
+
+[Callout blocks](https://quarto.org/docs/authoring/callouts.html) draw attention to specific information. Quarto provides five types: note, tip, caution, warning, and important.
+
+```
+::: {.callout-note}
+Use notes for supplementary context that does not require the reader to take action. This should be the default for most things.
+:::
+
+::: {.callout-tip}
+Use tips for optional advice that can make a task easier or more efficient.
+:::
+
+::: {.callout-caution}
+Use cautions when an action could have unwanted consequences that the reader should consider first.
+:::
+
+::: {.callout-warning}
+Use warnings for actions that could cause mistakes, data loss, or other significant problems.
+:::
+
+::: {.callout-important}
+Use important callouts for essential information the reader must understand before continuing.
+:::
+```
+
+::: {.callout-note}
+Use notes for supplementary context that does not require the reader to take action. This should be the default for most things.
+:::
+
+::: {.callout-tip}
+Use tips for optional advice that can make a task easier or more efficient.
+:::
+
+::: {.callout-caution}
+Use cautions when an action could have unwanted consequences that the reader should consider first.
+:::
+
+::: {.callout-warning}
+Use warnings for actions that could cause mistakes, data loss, or other significant problems.
+:::
+
+::: {.callout-important}
+Use important callouts for essential information the reader must understand before continuing.
+:::
+
+Callout variations.
+
+```
+::: {.callout-tip collapse="true"}
+## Collapsible callout
+
+This content is inside a collapsible callout.
+:::
+```
+
+::: {.callout-tip collapse="true"}
+## Collapsible callout
+
+This content is inside a collapsible callout.
+:::
+
+Simple appearance
+
+```
+::: {.callout-note appearance="simple"}
+This is a callout with a simple appearance.
+:::
+```
+
+::: {.callout-note appearance="simple"}
+This is a callout with a simple appearance.
+:::
+
+Minimal appearance
+
+```
+::: {.callout-note appearance="minimal"}
+This is a callout with a minimal appearance.
+:::
+```
+
+::: {.callout-note appearance="minimal"}
+This is a callout with a minimal appearance.
+:::
+
+## Alerts
+
+Alerts are Bootstrap components, not Quarto callouts.
+
+```
+::: {.alert .alert-primary}
+**Note:** This is an alert!
+:::
+::: {.alert .alert-secondary}
+**Note:** This is an alert!
+:::
+::: {.alert .alert-success}
+**Note:** This is a success alert!
+:::
+::: {.alert .alert-danger}
+**Note:** This is a danger alert!
+:::
+::: {.alert .alert-warning}
+**Note:** This is a warning alert!
+:::
+::: {.alert .alert-info}
+**Note:** This is an info alert!
+:::
+```
+
+::: {.alert .alert-primary}
+**Note:** This is an alert!
+:::
+
+::: {.alert .alert-secondary}
+**Note:** This is an alert!
+:::
+
+::: {.alert .alert-success}
+**Note:** This is a success alert!
+:::
+
+::: {.alert .alert-danger}
+**Note:** This is a danger alert!
+:::
+
+::: {.alert .alert-warning}
+**Note:** This is a warning alert!
+:::
+
+::: {.alert .alert-info}
+**Note:** This is an info alert!
+:::
+
+## Layout
+
+### Span
+
+`[Content inside span]{style="background-color: gray"}`
+
+[Content inside span]{style="background-color: gray"}
+
+### Div
+
+```
+::: {style="background-color: gray"}
+Content inside div
+:::
+```
+
+::: {style="background-color: gray"}
+Content inside div
+:::
+
+Divs can be nested like this:
+
+```
+:::: {.class}
+::: {.class}
+:::
+::::
+```
+
+Both spans and divs support attributes in this specific order: identifiers, classes, and then key-value attributes.
+
+`[Content inside span]{#id .class key1="val1" key2="val2"}`
+
+### Hidden div
+
+```
+::: {.hidden}
+Hidden content
+:::
+```
+
+### Conditional content
+
+````
+::: {.content-visible when-format="html"}
+Will only appear in HTML.
+:::
+````
+
+````
+::: {.content-hidden when-format="html"}
+Will not appear in HTML.
+:::
+````
+
+Conditional content is documented [here](https://quarto.org/docs/authoring/conditional.html).
+
+### Inner columns
+
+Organization of content into columns within the body container.
+
+```
+:::: {.columns}
+::: {.column style="background-color: aliceblue"}
+Content in left column.
+:::
+::: {.column style="background-color:  #f5b7b1"}
+Content in right column.
+:::
+::::
+```
+
+::: columns
+::: {.column style="background-color: aliceblue"}
+Content in left column.
+:::
+
+::: {.column style="background-color:  #f5b7b1"}
+Content in right column.
+:::
+:::
+
+<br>
+
+This is an example of nested columns.
+
+```
+:::: {.columns}
+
+::: {.column style="background-color: aliceblue"}
+Content in left column.
+:::
+
+::: {.column}
+Content in right column.
+
+:::: {.columns}
+::: {.column style="background-color: #d0ece7"}
+Nested left.
+:::
+::: {.column style="background-color: #f2d7d5"}
+Nested right.
+:::
+::::
+
+:::
+
+::::
+```
+
+::: columns
+::: {.column style="background-color: aliceblue"}
+Content in left column.
+:::
+
+::: column
+Content in right column.
+
+::: columns
+::: {.column style="background-color: #d0ece7"}
+Nested left.
+:::
+
+::: {.column style="background-color: #f2d7d5"}
+Nested right.
+:::
+:::
+:::
+:::
+
+### Outer columns
+
+Extending content outside the body container.
+
+```
+::: {.column-body style="background-color: lightgray; margin-bottom:0.5em;"}
+.column-body
+:::
+
+::: {.column-body-outset style="background-color: lightgray; margin-bottom:0.5em;"}
+.column-body-outset
+:::
+
+::: {.column-page-inset style="background-color: lightgray; margin-bottom:0.5em;"}
+.column-page-inset
+:::
+
+::: {.column-page style="background-color: lightgray; margin-bottom:0.5em;"}
+.column-page
+:::
+
+::: {.column-screen-inset style="background-color: lightgray; margin-bottom:0.5em;"}
+.column-screen-inset
+:::
+
+::: {.column-screen style="background-color: lightgray; margin-bottom:0.5em;"}
+.column-screen
+:::
+
+::: {.column-body-outset-right style="background-color: lightgray; margin-bottom:0.5em;"}
+.column-body-outset-right
+:::
+
+::: {.column-page-inset-right style="background-color: lightgray; margin-bottom:0.5em;"}
+.column-page-inset-right
+:::
+
+::: {.column-page-right style="background-color: lightgray; margin-bottom:0.5em;"}
+.column-page-right
+:::
+
+::: {.column-screen-inset-right style="background-color: lightgray; margin-bottom:0.5em;"}
+.column-screen-inset-right
+:::
+
+::: {.column-screen-right style="background-color: lightgray; margin-bottom:0.5em;"}
+.column-screen-right
+:::
+
+::: {.column-body-outset-left style="background-color: lightgray; margin-bottom:0.5em;"}
+.column-body-outset-left
+:::
+
+::: {.column-page-inset-left style="background-color: lightgray; margin-bottom:0.5em;"}
+.column-page-inset-left
+:::
+
+::: {.column-page-left style="background-color: lightgray; margin-bottom:0.5em;"}
+.column-page-left
+:::
+
+::: {.column-screen-inset-left style="background-color: lightgray; margin-bottom:0.5em;"}
+.column-screen-inset-left
+:::
+
+::: {.column-screen-left style="background-color: lightgray; margin-bottom:0.5em;"}
+.column-screen-left
+:::
+
+::: {.column-margin style="background-color: lightgray; margin-bottom:0.5em;"}
+.column-margin
+:::
+```
+
+::: {.column-body style="background-color: lightgray; margin-bottom:0.5em;"}
+.column-body
+:::
+
+::: {.column-body-outset style="background-color: lightgray; margin-bottom:0.5em;"}
+.column-body-outset
+:::
+
+::: {.column-page-inset style="background-color: lightgray; margin-bottom:0.5em;"}
+.column-page-inset
+:::
+
+::: {.column-page style="background-color: lightgray; margin-bottom:0.5em;"}
+.column-page
+:::
+
+::: {.column-screen-inset style="background-color: lightgray; margin-bottom:0.5em;"}
+.column-screen-inset
+:::
+
+::: {.column-screen style="background-color: lightgray; margin-bottom:0.5em;"}
+.column-screen
+:::
+
+::: {.column-body-outset-right style="background-color: lightgray; margin-bottom:0.5em;"}
+.column-body-outset-right
+:::
+
+::: {.column-page-inset-right style="background-color: lightgray; margin-bottom:0.5em;"}
+.column-page-inset-right
+:::
+
+::: {.column-page-right style="background-color: lightgray; margin-bottom:0.5em;"}
+.column-page-right
+:::
+
+::: {.column-screen-inset-right style="background-color: lightgray; margin-bottom:0.5em;"}
+.column-screen-inset-right
+:::
+
+::: {.column-screen-right style="background-color: lightgray; margin-bottom:0.5em;"}
+.column-screen-right
+:::
+
+::: {.column-body-outset-left style="background-color: lightgray; margin-bottom:0.5em;"}
+.column-body-outset-left
+:::
+
+::: {.column-page-inset-left style="background-color: lightgray; margin-bottom:0.5em;"}
+.column-page-inset-left
+:::
+
+::: {.column-page-left style="background-color: lightgray; margin-bottom:0.5em;"}
+.column-page-left
+:::
+
+::: {.column-screen-inset-left style="background-color: lightgray; margin-bottom:0.5em;"}
+.column-screen-inset-left
+:::
+
+::: {.column-screen-left style="background-color: lightgray; margin-bottom:0.5em;"}
+.column-screen-left
+:::
+
+::: {.column-margin style="background-color: lightgray; margin-bottom:0.5em;"}
+.column-margin
+:::
+
+### Tabset panel
+
+```
+::: {.panel-tabset}
+#### Sub topic 1
+
+This is some material for topic 1.
+
+#### Sub topic 2
+
+This is some material for topic 2.
+
+:::
+```
+
+::: panel-tabset
+#### Sub topic 1
+
+This is some material for topic 1.
+
+#### Sub topic 2
+
+This is some material for topic 2.
+:::
+
+More layout settings are described [here](https://quarto.org/docs/authoring/article-layout.html) and [here](https://quarto.org/docs/output-formats/page-layout.html).

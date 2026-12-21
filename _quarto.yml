@@ -1,0 +1,37 @@
+project:
+  type: website
+  output-dir: docs
+
+filters:
+  - custom.lua
+
+website:
+  title: kelp
+  site-url: "https://royfrancis.github.io/quarto-kelp/"
+  description: "A Quarto extension theme."
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+        aria-label: Home
+      - href: report/index.qmd
+        text: Report
+        aria-label: Report
+      - href: slides/index.qmd
+        text: Slides
+        aria-label: Slides
+      - href: changelog.md
+        text: Versions
+        aria-label: Versions
+    right:
+      - icon: github
+        aria-label: GitHub
+        href: https://github.com/royfrancis/quarto-kelp
+  page-footer:
+    border: false
+    left: "{{< meta current_year >}} Roy Francis • [GPL-3 License](https://choosealicense.com/licenses/gpl-3.0/)"
+    right: "Published with [Quarto](https://quarto.org/) v{{< meta quarto_version >}}"
+
+format:
+  html:
+    title-block-banner: true

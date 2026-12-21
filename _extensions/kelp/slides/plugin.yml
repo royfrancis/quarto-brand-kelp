@@ -1,0 +1,3 @@
+name: kelp
+script: kelp.js
+stylesheet: slides.css

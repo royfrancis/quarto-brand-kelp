@@ -1,0 +1,220 @@
+meta:
+  name:
+    short: Kelp
+    full: Kelp Quarto Theme
+  link:
+    home: https://royfrancis.github.io/quarto-kelp/
+    github: https://github.com/royfrancis/quarto-kelp
+  description: >
+    A modern, high-contrast Quarto brand theme built around deep teal,
+    cool slate neutrals, warm amber highlights, and geometric typography.
+
+color:
+  palette:
+    # Core Brand
+    teal: "#0f766e"
+    teal-dark: "#0d6b64"
+    teal-light: "#2dd4bf"
+    teal-deep: "#0b3b3a"
+    amber: "#b45309"
+    sand: "#fbbf24"
+
+    # Slate Neutrals
+    slate-900: "#1e293b"
+    slate-700: "#334155"
+    slate-500: "#64748b"
+    slate-400: "#94a3b8"
+    slate-200: "#e2e8f0"
+    slate-100: "#f1f5f9"
+    slate-50: "#f8fafc"
+
+    # Dark Mode Surfaces
+    obsidian: "#11161b"
+    charcoal: "#181e25"
+    graphite: "#28313b"
+
+    # Supporting Semantics
+    sky: "#0369a1"
+    sky-light: "#38bdf8"
+    rose: "#be123c"
+    rose-light: "#fb7185"
+
+    # Tertiary Accents
+    violet: "#6d28d9"
+    violet-light: "#a78bfa"
+
+    # Bootstrap color names
+    blue: sky
+    indigo: violet
+    purple: violet
+    pink: rose
+    red: rose
+    orange: amber
+    yellow: sand
+    green: teal
+    cyan: sky-light
+    white: "#ffffff"
+    black: "#000000"
+
+  foreground:
+    light: slate-900
+    dark: slate-200
+  background:
+    light: slate-50
+    dark: charcoal
+  primary:
+    light: teal
+    dark: teal-light
+  secondary:
+    light: slate-500
+    dark: slate-400
+  tertiary:
+    light: amber
+    dark: sand
+  success:
+    light: teal
+    dark: teal-light
+  info:
+    light: sky
+    dark: sky-light
+  warning:
+    light: amber
+    dark: sand
+  danger:
+    light: rose
+    dark: rose-light
+  light:
+    light: slate-100
+    dark: graphite
+  dark:
+    light: slate-900
+    dark: slate-700
+
+typography:
+  fonts:
+    - family: Plus Jakarta Sans
+      source: google
+      weight: [400, 500, 600, 700]
+      style: [normal, italic]
+    - family: Sora
+      source: google
+      weight: [500, 600, 700]
+    - family: Fira Mono
+      source: google
+      weight: [400, 500, 700]
+
+  base:
+    family: Plus Jakarta Sans
+    weight: 400
+  headings:
+    family: Sora
+    weight: 600
+    line-height: 1.25
+    color:
+      light: slate-900
+      dark: slate-50
+  monospace:
+    family: Fira Mono
+    weight: 400
+  monospace-inline:
+    color:
+      light: amber
+      dark: sand
+    background-color:
+      light: slate-100
+      dark: graphite
+  monospace-block:
+    color:
+      light: slate-900
+      dark: slate-200
+    background-color:
+      light: white
+      dark: obsidian
+    line-height: 1.5
+  link:
+    color:
+      light: teal
+      dark: teal-light
+    weight: 500
+    decoration: underline
+
+defaults:
+  bootstrap:
+    # Set here because the website defaults would otherwise win, translucent to suit both modes
+    functions: "$border-color: rgba(#64748b, 0.3);"
+    defaults:
+      # Web-only sizes, kept here so that slides keep their own scale
+      font-size-base: "1rem"
+      line-height-base: 1.7
+      code-font-size: "0.9em"
+      btn-font-weight: 600
+      link-hover-color: "$primary"
+      body-emphasis-color: "$body-color"
+      navbar-bg: "$brand-teal-deep"
+      navbar-fg: "$brand-slate-50"
+      navbar-hl: "$brand-white"
+      sidebar-bg: "$body-bg"
+      callout-color-note: "$info"
+      callout-color-tip: "$success"
+      callout-color-important: "$danger"
+    rules: |
+      /* One gradient across navbar and title block, low specificity keeps title-block-banner settings working */
+      .navbar, header .quarto-title-banner {
+        background-image: linear-gradient(90deg, $brand-teal-deep, $brand-teal), none;
+        border: 0;
+      }
+
+      /* Triangles beside the title text, sized by the empty second layer above so that custom banners stay plain */
+      header .quarto-title-banner { position: relative; background-size: 100% 100%, 28px 28px; }
+      header .quarto-title-banner::after {
+        content: "";
+        position: absolute;
+        inset: 0 0 0 2rem;
+        grid-column: body-content-end / auto;
+        background: none, linear-gradient(45deg, rgba(white, 0.1) 19.8px, transparent 0);
+        background-size: inherit;
+        mask: linear-gradient(90deg, transparent, black);
+      }
+
+      /* Text sizes */
+      .largest { font-size: 2em; }
+      .larger { font-size: 1.5em; }
+      .large { font-size: 1.25em; }
+      .smaller { font-size: 0.75em; }
+      .smallest { font-size: 0.625em; }
+
+      /* Buttons, badges and alerts */
+      main .btn:where(:not([class*="btn-outline"], .btn-link)) { --bs-btn-border-color: #{$border-color}; }
+      main .btn { --bs-btn-border-radius: 0.4em; } /* scales with button size */
+      main p > .btn { margin-block: 0.2rem; }
+      .btn-xs { --bs-btn-padding-y: 0.1rem; --bs-btn-padding-x: 0.5rem; --bs-btn-font-size: 0.75rem; }
+      .badge:not([class*="bg-"]) { color: $body-color; background-color: $border-color; }
+      @each $name, $color in ("primary": $primary, "secondary": $secondary, "tertiary": $tertiary, "success": $success, "info": $info, "warning": $warning, "danger": $danger) {
+        main .btn-#{$name} { @include button-variant($color, $color); }
+        .badge.badge-#{$name} { color: color-contrast($color); background-color: $color; }
+        .alert.alert-#{$name} {
+          color: $body-color;
+          background-color: mix($body-bg, $color, 88%);
+          border-color: mix($body-bg, $color, 65%);
+        }
+      }
+      .btn a, .badge a { color: inherit !important; text-decoration: none; }
+
+      /* Inline backgrounds are picked against light mode text */
+      main [style*="background-color"] { color: $brand-slate-900; }
+
+      /* Wide content stays inside its box on small screens */
+      .grid > * { min-width: 0; }
+      .math.display { display: block; overflow: auto hidden; }
+      main p:has(> .math.inline) { overflow: auto hidden; }
+      main .table code { overflow-wrap: anywhere; }
+  quarto:
+    format:
+      html:
+        highlight-style: arrow
+      revealjs:
+        fontsize: 24px
+        title-slide-attributes:
+          data-background-color: "#0b3b3a" # slides.css styles the cover only while this colour is set
+        revealjs-plugins:
+          - kelp
