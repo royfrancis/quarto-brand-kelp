@@ -1,4 +1,4 @@
-# quarto-kelp
+# quarto-kelp [![deploy](https://github.com/royfrancis/quarto-kelp/actions/workflows/main.yml/badge.svg)](https://github.com/royfrancis/quarto-kelp/actions/workflows/main.yml)
 
 A Quarto brand extension that provides a shared look (colors, fonts, light and dark mode) for Quarto projects.
 
