@@ -202,7 +202,7 @@ defaults:
         width: 2rem;
         height: 2rem;
         padding: 0;
-        .aa-SubmitIcon { display: block; stroke: currentcolor; stroke-width: 0.8; }
+        .aa-SubmitIcon { display: block; stroke: currentcolor; stroke-width: 0.2; }
       }
 
       /* Text sizes */
