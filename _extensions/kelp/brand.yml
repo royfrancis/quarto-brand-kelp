@@ -140,6 +140,7 @@ defaults:
       navbar-bg: "$brand-teal"
       navbar-fg: "$brand-slate-50"
       navbar-hl: "$brand-white"
+      quarto-search-collapse-icon-size: "1.1rem"
       sidebar-bg: "$body-bg"
       callout-color-note: "$info"
       callout-color-tip: "$success"
@@ -164,6 +165,44 @@ defaults:
         background: none, linear-gradient(45deg, rgba(white, 0.1) 19.8px, transparent 0);
         background-size: inherit;
         mask: linear-gradient(90deg, transparent, black);
+      }
+
+      /* Light and dark switch as a moon or sun in a round button, drawn as a mask so that it follows the text colour. Important overrides the default switch images */
+      $toggle-icon: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+      @if lightness($body-bg) < 50% {
+        $toggle-icon: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>';
+      }
+      .quarto-color-scheme-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2rem;
+        height: 2rem;
+        border-radius: 50%;
+        transition: background-color 0.15s;
+        &.top-right { z-index: $zindex-fixed; color: $body-color; }
+        body:has(.quarto-title-banner) > &.top-right { color: bannerColor(); }
+        .sidebar-navigation & { margin-block: -0.2rem; }
+        &:hover, &:focus-visible { background-color: color-mix(in srgb, currentcolor 14%, transparent); }
+        .bi { display: block; padding: 0; line-height: 1; }
+        .bi::before {
+          display: block;
+          width: 1.1rem;
+          height: 1.1rem;
+          background: currentcolor !important;
+          mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">#{$toggle-icon}</svg>') center / contain no-repeat;
+        }
+      }
+
+      /* Search icon centred like the other navbar icons, the stroke thickens the filled shape */
+      .navbar #quarto-search .aa-DetachedSearchButton {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 2rem;
+        height: 2rem;
+        padding: 0;
+        .aa-SubmitIcon { display: block; stroke: currentcolor; stroke-width: 0.8; }
       }
 
       /* Text sizes */

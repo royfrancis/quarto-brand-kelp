@@ -10,7 +10,7 @@ website:
   site-url: "https://royfrancis.github.io/quarto-kelp/"
   description: "A Quarto extension theme."
   navbar:
-    left:
+    right:
       - href: index.qmd
         text: Home
         aria-label: Home
@@ -23,7 +23,6 @@ website:
       - href: changelog.md
         text: Versions
         aria-label: Versions
-    right:
       - icon: github
         aria-label: GitHub
         href: https://github.com/royfrancis/quarto-kelp
