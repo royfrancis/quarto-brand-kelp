@@ -35,3 +35,6 @@ website:
 format:
   html:
     title-block-banner: true
+    highlight-style:
+      light: arrow
+      dark: nord

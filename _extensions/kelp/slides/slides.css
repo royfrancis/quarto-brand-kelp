@@ -1,6 +1,6 @@
 /* Cover gradient with triangles in the corner below the title, skipped when a deck sets its own cover colour */
-.reveal:has(#title-slide[data-background-color="#0b3b3a"]) :is(.backgrounds, .pdf-page:first-child) > .slide-background:first-child {
-  background-image: linear-gradient(90deg, var(--brand-teal-deep), var(--brand-teal));
+.reveal:has(#title-slide[data-background-color="#0f766e"]) :is(.backgrounds, .pdf-page:first-child) > .slide-background:first-child {
+  background-image: linear-gradient(90deg, rgb(0 0 0 / 0.45), transparent);
   &::before {
     content: "";
     position: absolute;
@@ -32,8 +32,8 @@
   .btn { padding: 0.4em 1em; font-size: 0.8em; line-height: 1.4; border: 1px solid; border-radius: 0.4em; }
   .badge { padding: 0.35em 0.65em; font-size: 0.65em; line-height: 1; vertical-align: 0.15em; background: rgb(100 116 139 / 0.3); border-radius: 0.35em; }
   :is(.btn, .badge) a { color: inherit; text-decoration: none; }
-  :is(.btn-primary, .badge-primary) { color: var(--r-background-color); background: var(--r-link-color); }
-  :is(.btn-secondary, .badge-secondary) { color: var(--brand-white); background: var(--brand-slate-500); }
-  :is(.btn-tertiary, .badge-tertiary) { color: var(--brand-white); background: var(--brand-amber); }
+  :is(.btn-primary, .badge-primary) { color: var(--brand-white); background: var(--brand-teal); }
+  :is(.btn-secondary, .badge-secondary) { color: var(--brand-white); background: color-mix(in srgb, var(--brand-white) 25%, var(--brand-teal)); }
+  :is(.btn-tertiary, .badge-tertiary) { color: var(--brand-slate-900); background: color-mix(in srgb, var(--brand-white) 75%, var(--brand-teal)); }
   [style*="background-color"] { color: var(--brand-slate-900); }
 }

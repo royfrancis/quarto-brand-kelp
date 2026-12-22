@@ -13,11 +13,13 @@ color:
   palette:
     # Core Brand
     teal: "#0f766e"
-    teal-dark: "#0d6b64"
     teal-light: "#2dd4bf"
-    teal-deep: "#0b3b3a"
     amber: "#b45309"
     sand: "#fbbf24"
+
+    # Dark Mode Banner and Links
+    olive: "#766d0f"
+    olive-light: "#d8cf64"
 
     # Slate Neutrals
     slate-900: "#1e293b"
@@ -39,22 +41,7 @@ color:
     rose: "#be123c"
     rose-light: "#fb7185"
 
-    # Tertiary Accents
-    violet: "#6d28d9"
-    violet-light: "#a78bfa"
-
-    # Bootstrap color names
-    blue: sky
-    indigo: violet
-    purple: violet
-    pink: rose
-    red: rose
-    orange: amber
-    yellow: sand
-    green: teal
-    cyan: sky-light
     white: "#ffffff"
-    black: "#000000"
 
   foreground:
     light: slate-900
@@ -134,7 +121,7 @@ typography:
   link:
     color:
       light: teal
-      dark: teal-light
+      dark: olive-light
     weight: 500
     decoration: underline
 
@@ -148,9 +135,9 @@ defaults:
       line-height-base: 1.7
       code-font-size: "0.9em"
       btn-font-weight: 600
-      link-hover-color: "$primary"
+      link-hover-color: "$link-color"
       body-emphasis-color: "$body-color"
-      navbar-bg: "$brand-teal-deep"
+      navbar-bg: "$brand-teal"
       navbar-fg: "$brand-slate-50"
       navbar-hl: "$brand-white"
       sidebar-bg: "$body-bg"
@@ -158,9 +145,12 @@ defaults:
       callout-color-tip: "$success"
       callout-color-important: "$danger"
     rules: |
-      /* One gradient across navbar and title block, low specificity keeps title-block-banner settings working */
+      /* One colour with a darkening fade across navbar and title block, low specificity keeps title-block-banner settings working. Dark mode is compiled separately, so it is detected from the background */
+      $banner: $brand-teal;
+      @if lightness($body-bg) < 50% { $banner: $brand-olive; }
       .navbar, header .quarto-title-banner {
-        background-image: linear-gradient(90deg, $brand-teal-deep, $brand-teal), none;
+        background-color: $banner;
+        background-image: linear-gradient(90deg, rgba(black, 0.45), transparent), none;
         border: 0;
       }
 
@@ -189,9 +179,23 @@ defaults:
       main p > .btn { margin-block: 0.2rem; }
       .btn-xs { --bs-btn-padding-y: 0.1rem; --bs-btn-padding-x: 0.5rem; --bs-btn-font-size: 0.75rem; }
       .badge:not([class*="bg-"]) { color: $body-color; background-color: $border-color; }
+      /* Primary to tertiary are fading tints of the banner colour, with light text except on the lightest */
+      $tones: (
+        "primary": ($banner, $brand-white),
+        "secondary": (mix($brand-white, $banner, 25%), $brand-white),
+        "tertiary": (mix($brand-white, $banner, 75%), $brand-slate-900)
+      );
       @each $name, $color in ("primary": $primary, "secondary": $secondary, "tertiary": $tertiary, "success": $success, "info": $info, "warning": $warning, "danger": $danger) {
-        main .btn-#{$name} { @include button-variant($color, $color); }
-        .badge.badge-#{$name} { color: color-contrast($color); background-color: $color; }
+        $tone: map-get($tones, $name);
+        $fill: if($tone, nth($tone, 1), $color);
+        $ink: if($tone, nth($tone, 2), color-contrast($color));
+        main .btn-#{$name} {
+          @include button-variant($fill, $fill, $ink);
+          --bs-btn-hover-color: #{$ink};
+          --bs-btn-active-color: #{$ink};
+          --bs-btn-disabled-color: #{$ink};
+        }
+        .badge.badge-#{$name} { color: $ink; background-color: $fill; }
         .alert.alert-#{$name} {
           color: $body-color;
           background-color: mix($body-bg, $color, 88%);
@@ -211,10 +215,12 @@ defaults:
   quarto:
     format:
       html:
-        highlight-style: arrow
+        highlight-style:
+          light: arrow
+          dark: nord
       revealjs:
         fontsize: 24px
         title-slide-attributes:
-          data-background-color: "#0b3b3a" # slides.css styles the cover only while this colour is set
+          data-background-color: "#0f766e"
         revealjs-plugins:
           - kelp

@@ -3,6 +3,9 @@ title: "Quarto"
 author: "Roy Francis"
 description: "This document showcases some of Quarto's built-in capabilities and demonstrates the brand, styles, and usage."
 format: html
+toc: true
+toc-depth: 3
+smooth-scroll: true
 ---
 
 This is a [Quarto](https://quarto.org/) document.
@@ -152,7 +155,73 @@ date()
 date()
 ```
 
-Source code, that is, code that is syntax-highlighted or executed in a Quarto document, is not covered here in this document.
+Here are some language-specific examples of code formatting:
+
+```python
+import math
+from dataclasses import dataclass
+
+@dataclass
+class Point:
+    x: float
+    y: float
+
+    def distance(self, other: "Point") -> float:
+        return math.sqrt((self.x - other.x) ** 2 + (self.y - other.y) ** 2)
+
+# Build a few points and print pairwise distances
+points = [Point(0, 0), Point(3, 4), Point(6, 8)]
+for i, p in enumerate(points):
+    for q in points[i + 1:]:
+        print(f"Distance: {p.distance(q):.2f}")
+```
+
+```r
+library(dplyr)
+
+# Summarise mean mpg by cylinder count
+summarise_cars <- function(data, min_hp = 100) {
+  data |>
+    filter(hp > min_hp) |>
+    group_by(cyl) |>
+    summarise(mean_mpg = mean(mpg), n = n())
+}
+
+result <- summarise_cars(mtcars, min_hp = 120)
+for (i in seq_len(nrow(result))) {
+  cat(sprintf("cyl %d: %.1f mpg\n", result$cyl[i], result$mean_mpg[i]))
+}
+```
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Count lines in each text file of a directory
+dir="${1:-.}"
+for file in "$dir"/*.txt; do
+  if [[ -f "$file" ]]; then
+    lines=$(wc -l < "$file")
+    echo "File: $file has $lines lines"
+  fi
+done | sort -k4 -n
+```
+
+```javascript
+// Fetch users and print the active ones
+const fetchUsers = async (url) => {
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error(`Request failed: ${response.status}`);
+  }
+  return response.json();
+};
+
+fetchUsers("https://example.com/api/users")
+  .then((users) => users.filter((u) => u.active))
+  .then((active) => active.forEach(({ name, age }) => console.log(`${name} (${age})`)))
+  .catch(console.error);
+```
 
 ## Lists
 
