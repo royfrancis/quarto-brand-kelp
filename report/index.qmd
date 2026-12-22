@@ -6,6 +6,8 @@ format: html
 toc: true
 toc-depth: 3
 smooth-scroll: true
+date: last-modified
+date-format: "DD-MMM-YYYY"
 ---
 
 This is a [Quarto](https://quarto.org/) document.

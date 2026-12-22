@@ -254,6 +254,9 @@ defaults:
   quarto:
     format:
       html:
+        title-block-banner: true
+        code-overflow: wrap
+        fig-align: left
         highlight-style:
           light: arrow
           dark: nord

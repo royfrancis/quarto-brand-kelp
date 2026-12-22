@@ -30,10 +30,3 @@ website:
     border: false
     left: "{{< meta current_year >}} Roy Francis • [GPL-3 License](https://choosealicense.com/licenses/gpl-3.0/)"
     right: "Published with [Quarto](https://quarto.org/) v{{< meta quarto_version >}}"
-
-format:
-  html:
-    title-block-banner: true
-    highlight-style:
-      light: arrow
-      dark: nord
