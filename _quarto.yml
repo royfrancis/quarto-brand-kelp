@@ -5,7 +5,7 @@ project:
 website:
   title: quarto-kelp
   site-url: "https://royfrancis.github.io/quarto-kelp/"
-  description: "A Quarto extension to add shared colors, fonts and light and dark mode to Quarto projects"
+  description: "A brand extension for Quarto projects"
   navbar:
     right:
       - href: index.qmd
@@ -15,8 +15,8 @@ website:
         text: Report
         aria-label: Report
       - href: slides/index.qmd
-        text: Slides
-        aria-label: Slides
+        text: Presentation
+        aria-label: Presentation
       - href: changelog.md
         text: Versions
         aria-label: Versions

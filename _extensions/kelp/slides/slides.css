@@ -1,13 +1,9 @@
-/* Cover gradient with triangles in the corner below the title, skipped when a deck sets its own cover colour */
+/* Cover gradient with kelp leaves in the corner below the title, the same drawing as the web title block. Skipped when a deck sets its own cover colour */
 .reveal:has(#title-slide[data-background-color="#0f766e"]) :is(.backgrounds, .pdf-page:first-child) > .slide-background:first-child {
-  background-image: linear-gradient(90deg, rgb(0 0 0 / 0.45), transparent);
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 65% 0 0 40%;
-    background: linear-gradient(45deg, rgb(255 255 255 / 0.1) 50%, transparent 0) 100% 100% / 40px 40px;
-    mask: linear-gradient(to bottom right, transparent 40%, black);
-  }
+  background-image: linear-gradient(90deg, rgb(0 0 0 / 0.45), transparent), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 7"><path fill="rgb(45, 212, 191)" fill-opacity="0.2" d="M4 2a1 1 0 0 1 1 1a1 1 0 0 1-1-1M2 3a1 1 0 0 1 1 1a1 1 0 0 1-1-1M2 6a1 1 0 0 1-1 1a1 1 0 0 1 1-1M4 6a1 1 0 0 1 1 1a1 1 0 0 1-1-1"/><path fill="rgb(45, 212, 191)" fill-opacity="0.3" d="M4 2a1 1 0 0 1-1 1a1 1 0 0 1 1-1M2 4a1 1 0 0 1 1 1a1 1 0 0 1-1-1"/><path fill="rgb(45, 212, 191)" fill-opacity="0.5" d="M4 6a1 1 0 0 1-1 1a1 1 0 0 1 1-1"/><path fill="rgb(45, 212, 191)" fill-opacity="0.6" d="M6 3a1 1 0 0 1 1 1a1 1 0 0 1-1-1"/><path fill="rgb(45, 212, 191)" fill-opacity="0.7" d="M6 0a1 1 0 0 1 1 1a1 1 0 0 1-1-1M8 2a1 1 0 0 1-1 1a1 1 0 0 1 1-1M8 3a1 1 0 0 1 1 1a1 1 0 0 1-1-1M4 4a1 1 0 0 1 1 1a1 1 0 0 1-1-1"/><path fill="rgb(45, 212, 191)" fill-opacity="0.8" d="M6 3a1 1 0 0 1-1 1a1 1 0 0 1 1-1M8 6a1 1 0 0 1-1 1a1 1 0 0 1 1-1"/><path fill="rgb(45, 212, 191)" fill-opacity="1" d="M8 0a1 1 0 0 1-1 1a1 1 0 0 1 1-1M6 1a1 1 0 0 1 1 1a1 1 0 0 1-1-1M10 3a1 1 0 0 1-1 1a1 1 0 0 1 1-1M8 4a1 1 0 0 1-1 1a1 1 0 0 1 1-1M6 5a1 1 0 0 1 1 1a1 1 0 0 1-1-1M8 5a1 1 0 0 1 1 1a1 1 0 0 1-1-1M10 6a1 1 0 0 1-1 1a1 1 0 0 1 1-1"/><path fill="rgb(27, 156, 142)" fill-opacity="0.1" d="M2 2a1 1 0 0 1 1 1a1 1 0 0 1-1-1M2 3a1 1 0 0 1-1 1a1 1 0 0 1 1-1M0 4a1 1 0 0 1 1 1a1 1 0 0 1-1-1M4 4a1 1 0 0 1-1 1a1 1 0 0 1 1-1M0 6a1 1 0 0 1 1 1a1 1 0 0 1-1-1"/><path fill="rgb(27, 156, 142)" fill-opacity="0.2" d="M2 5a1 1 0 0 1-1 1a1 1 0 0 1 1-1"/><path fill="rgb(27, 156, 142)" fill-opacity="0.3" d="M4 3a1 1 0 0 1 1 1a1 1 0 0 1-1-1M4 5a1 1 0 0 1-1 1a1 1 0 0 1 1-1"/><path fill="rgb(27, 156, 142)" fill-opacity="0.4" d="M4 3a1 1 0 0 1-1 1a1 1 0 0 1 1-1M4 5a1 1 0 0 1 1 1a1 1 0 0 1-1-1"/><path fill="rgb(27, 156, 142)" fill-opacity="0.5" d="M6 4a1 1 0 0 1 1 1a1 1 0 0 1-1-1"/><path fill="rgb(27, 156, 142)" fill-opacity="0.6" d="M6 2a1 1 0 0 1-1 1a1 1 0 0 1 1-1"/><path fill="rgb(27, 156, 142)" fill-opacity="0.7" d="M8 1a1 1 0 0 1-1 1a1 1 0 0 1 1-1M8 5a1 1 0 0 1-1 1a1 1 0 0 1 1-1"/><path fill="rgb(27, 156, 142)" fill-opacity="0.8" d="M8 4a1 1 0 0 1 1 1a1 1 0 0 1-1-1M6 6a1 1 0 0 1-1 1a1 1 0 0 1 1-1"/><path fill="rgb(27, 156, 142)" fill-opacity="1" d="M6 2a1 1 0 0 1 1 1a1 1 0 0 1-1-1M8 3a1 1 0 0 1-1 1a1 1 0 0 1 1-1M6 4a1 1 0 0 1-1 1a1 1 0 0 1 1-1M10 5a1 1 0 0 1-1 1a1 1 0 0 1 1-1M6 6a1 1 0 0 1 1 1a1 1 0 0 1-1-1M8 6a1 1 0 0 1 1 1a1 1 0 0 1-1-1"/><path fill="rgb(251, 191, 36)" fill-opacity="0.1" d="M2 5a1 1 0 0 1 1 1a1 1 0 0 1-1-1"/><path fill="rgb(251, 191, 36)" fill-opacity="0.8" d="M6 5a1 1 0 0 1-1 1a1 1 0 0 1 1-1"/><path fill="rgb(251, 191, 36)" fill-opacity="1" d="M10 4a1 1 0 0 1-1 1a1 1 0 0 1 1-1"/><path fill="rgb(251, 191, 36)" fill-opacity="1" d="M9.22 1.5a.28.28 0 0 1 .56 0a.28.28 0 0 1-.56 0"/></svg>');
+  background-position: 0 0, 100% 100%;
+  background-size: auto, auto 35%;
+  background-repeat: no-repeat;
 }
 
 .reveal .slides {

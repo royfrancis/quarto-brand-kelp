@@ -1,6 +1,6 @@
 ---
 title: quarto-kelp
-subtitle: "Add a shared look to Quarto projects"
+subtitle: "A brand extension for Quarto projects"
 format: html
 ---
 

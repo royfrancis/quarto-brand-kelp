@@ -148,23 +148,54 @@ defaults:
     rules: |
       /* One colour with a darkening fade across navbar and title block, low specificity keeps title-block-banner settings working. Dark mode is compiled separately, so it is detected from the background */
       $banner: $brand-teal;
-      @if lightness($body-bg) < 50% { $banner: $brand-olive; }
+      $leaf: $brand-teal-light;
+      $accent: $brand-sand;
+      @if lightness($body-bg) < 50% {
+        $banner: $brand-olive;
+        $leaf: $brand-olive-light;
+        $accent: $brand-teal-light;
+      }
+      $fade: linear-gradient(90deg, rgba(black, 0.45), transparent);
       .navbar, header .quarto-title-banner {
         background-color: $banner;
-        background-image: linear-gradient(90deg, rgba(black, 0.45), transparent), none;
+        background-image: $fade;
         border: 0;
       }
 
-      /* Triangles beside the title text, sized by the empty second layer above so that custom banners stay plain */
-      header .quarto-title-banner { position: relative; background-size: 100% 100%, 28px 28px; }
-      header .quarto-title-banner::after {
-        content: "";
-        position: absolute;
-        inset: 0 0 0 2rem;
-        grid-column: body-content-end / auto;
-        background: none, linear-gradient(45deg, rgba(white, 0.1) 19.8px, transparent 0);
-        background-size: inherit;
-        mask: linear-gradient(90deg, transparent, black);
+      /* Kelp leaves beside the title text, one letter per tile: bright, muted, accent or an accent dot. Drawn as a banner background so that custom banners replace it, with the fade first because a custom image takes the first position */
+      $tiles: "      bb  " "      bm d" "  mbbmmb  " "bmbmmbbmbb" "mbbmbmmbma" "bmammabmbm" "mbmbbmmbmb";
+      /* Opacity of each tile in tenths, 0 is absent and 9 is solid, thinning out unevenly towards the title */
+      $solidity: "      79  " "      97 9" "  132697  " "0124386979" "1031795989" "0213489799" "1205289899";
+      $leaf-fills: ("b": $leaf, "m": mix($leaf, $banner, 40%), "a": $accent, "d": $accent);
+      $leaves: "";
+      @each $key, $fill in $leaf-fills {
+        @for $level from 1 through 9 {
+          $path: "";
+          @for $y from 1 through length($tiles) {
+            @for $x from 1 through 10 {
+              @if str-slice(nth($tiles, $y), $x, $x) == $key and str-slice(nth($solidity, $y), $x, $x) == "#{$level}" {
+                @if $key == "d" { $path: $path + "M#{$x - 0.78} #{$y - 0.5}a.28.28 0 0 1 .56 0a.28.28 0 0 1-.56 0"; }
+                @else if $x % 2 == 1 { $path: $path + "M#{$x - 1} #{$y - 1}a1 1 0 0 1 1 1a1 1 0 0 1-1-1"; }
+                @else { $path: $path + "M#{$x} #{$y - 1}a1 1 0 0 1-1 1a1 1 0 0 1 1-1"; }
+              }
+            }
+          }
+          @if $path != "" {
+            $leaves: $leaves + '<path fill="#{colorToRGB($fill)}" fill-opacity="#{if($level == 9, 1, $level * 0.1)}" d="#{$path}"/>';
+          }
+        }
+      }
+      @include media-breakpoint-up(md) {
+        header .quarto-title-banner {
+          background-image: $fade, url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 7">#{$leaves}</svg>');
+          background-position: 0 0, right var(--leaf-gap, 0rem) bottom;
+          background-size: auto, auto min(100%, min(11rem, 18.5vw) - 0.7 * var(--leaf-gap, 0rem));
+          background-repeat: no-repeat;
+        }
+        /* Without a navbar the mode switch sits on the banner, so the leaves move beside it */
+        body:has(> .quarto-color-scheme-toggle.top-right) { --leaf-gap: 3.5rem; }
+        /* Long titles wrap before the leaves on pages without a right margin and in wide layouts */
+        .quarto-title-banner .quarto-title:is(.fullcontent *, :not(.column-body)) { padding-right: 15rem; }
       }
 
       /* Light and dark switch as a moon or sun in a round button, drawn as a mask so that it follows the text colour. Important overrides the default switch images */
