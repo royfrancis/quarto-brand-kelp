@@ -6,5 +6,7 @@ contributes:
   metadata:
     project:
       brand: brand.yml
+  shortcodes:
+    - shortcodes.lua
   revealjs-plugins:
     - slides

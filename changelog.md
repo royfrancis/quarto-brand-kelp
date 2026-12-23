@@ -1,8 +1,9 @@
 ---
 title: Versions
+format: html
 toc: true
 ---
 
-## 1.0.0
+## v1.0.0
 
-- Initial release.
+- Initial release

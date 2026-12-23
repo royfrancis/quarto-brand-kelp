@@ -2,13 +2,10 @@ project:
   type: website
   output-dir: docs
 
-filters:
-  - custom.lua
-
 website:
-  title: kelp
+  title: quarto-kelp
   site-url: "https://royfrancis.github.io/quarto-kelp/"
-  description: "A Quarto extension theme."
+  description: "A Quarto extension to add shared colors, fonts and light and dark mode to Quarto projects"
   navbar:
     right:
       - href: index.qmd
@@ -28,5 +25,5 @@ website:
         href: https://github.com/royfrancis/quarto-kelp
   page-footer:
     border: false
-    left: "{{< meta current_year >}} Roy Francis • [GPL-3 License](https://choosealicense.com/licenses/gpl-3.0/)"
-    right: "Published with [Quarto](https://quarto.org/) v{{< meta quarto_version >}}"
+    left: "{{< current_year >}} Roy Francis • [MIT License](https://choosealicense.com/licenses/mit/)"
+    right: "Published with [Quarto](https://quarto.org/) {{< version >}}"

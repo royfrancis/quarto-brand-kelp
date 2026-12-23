@@ -205,6 +205,13 @@ defaults:
         .aa-SubmitIcon { display: block; stroke: currentcolor; stroke-width: 0.2; }
       }
 
+      /* Title fills the free space in a collapsed navbar, so that the switch stays beside the search icon on one row */
+      @each $size in (sm, md, lg, xl, xxl) {
+        @include media-breakpoint-down($size) {
+          .navbar-expand-#{$size} .navbar-brand-container { flex: 1; max-width: none; }
+        }
+      }
+
       /* Text sizes */
       .largest { font-size: 2em; }
       .larger { font-size: 1.5em; }
@@ -245,6 +252,9 @@ defaults:
 
       /* Inline backgrounds are picked against light mode text */
       main [style*="background-color"] { color: $brand-slate-900; }
+
+      /* Code blocks inside lists and tables have no inline code background */
+      pre.sourceCode code.sourceCode { background-color: transparent; }
 
       /* Wide content stays inside its box on small screens */
       .grid > * { min-width: 0; }

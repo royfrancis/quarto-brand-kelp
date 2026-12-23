@@ -1,6 +1,15 @@
-index.qmd
+docs
 report
 slides
+data
+img
+tests
 _quarto.yml
+_*.*
+*.qmd
 changelog.md
-custom.lua
+preview.*
+styles.*
+to-do.txt
+todo.txt
+prompt.txt
