@@ -1,5 +1,5 @@
 ---
-title: quarto-kelp
+title: quarto-brand-kelp
 subtitle: "A brand extension for Quarto projects"
 format: html
 ---
@@ -18,7 +18,7 @@ format: html
 - In the root of the Quarto project (a `_quarto.yml` file is required), run in the terminal:
 
 ```bash
-quarto add royfrancis/quarto-kelp
+quarto add royfrancis/quarto-brand-kelp
 ```
 
 This installs the extension in the `_extensions` folder.
@@ -36,7 +36,7 @@ brand: false
 To update the extension to the latest version, run:
 
 ```bash
-quarto update royfrancis/quarto-kelp
+quarto update royfrancis/quarto-brand-kelp
 ```
 
 See the [Report](report/index.qmd) and [Slides](slides/index.qmd) for examples.

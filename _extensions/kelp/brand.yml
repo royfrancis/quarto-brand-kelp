@@ -3,8 +3,8 @@ meta:
     short: Kelp
     full: Kelp Quarto Theme
   link:
-    home: https://royfrancis.github.io/quarto-kelp/
-    github: https://github.com/royfrancis/quarto-kelp
+    home: https://royfrancis.github.io/quarto-brand-kelp/
+    github: https://github.com/royfrancis/quarto-brand-kelp
   description: >
     A modern, high-contrast Quarto brand theme built around deep teal,
     cool slate neutrals, warm amber highlights, and geometric typography.

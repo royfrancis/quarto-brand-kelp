@@ -3,8 +3,8 @@ project:
   output-dir: docs
 
 website:
-  title: quarto-kelp
-  site-url: "https://royfrancis.github.io/quarto-kelp/"
+  title: quarto-brand-kelp
+  site-url: "https://royfrancis.github.io/quarto-brand-kelp/"
   description: "A brand extension for Quarto projects"
   navbar:
     right:
@@ -22,7 +22,7 @@ website:
         aria-label: Versions
       - icon: github
         aria-label: GitHub
-        href: https://github.com/royfrancis/quarto-kelp
+        href: https://github.com/royfrancis/quarto-brand-kelp
   page-footer:
     border: false
     left: "{{< current_year >}} Roy Francis • [MIT License](https://choosealicense.com/licenses/mit/)"

@@ -856,7 +856,7 @@ title-slide-attributes:
 
 [Questions?]{.larger}
 
-[{{< current_year >}} • [Kelp](https://github.com/royfrancis/quarto-kelp)]{.smaller}
+[{{< current_year >}} • [Kelp](https://github.com/royfrancis/quarto-brand-kelp)]{.smaller}
 
 :::
 

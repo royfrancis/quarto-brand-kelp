@@ -1,4 +1,4 @@
-# quarto-kelp [![deploy](https://github.com/royfrancis/quarto-kelp/actions/workflows/main.yml/badge.svg)](https://github.com/royfrancis/quarto-kelp/actions/workflows/main.yml)
+# quarto-brand-kelp [![deploy](https://github.com/royfrancis/quarto-brand-kelp/actions/workflows/main.yml/badge.svg)](https://github.com/royfrancis/quarto-brand-kelp/actions/workflows/main.yml)
 
 A Quarto extension to add shared colors, fonts and light and dark mode to Quarto projects
 
@@ -16,7 +16,7 @@ A Quarto extension to add shared colors, fonts and light and dark mode to Quarto
 - In the root of the Quarto project (a `_quarto.yml` file is required), run in the terminal:
 
 ```bash
-quarto add royfrancis/quarto-kelp
+quarto add royfrancis/quarto-brand-kelp
 ```
 
 ## Usage
@@ -32,10 +32,10 @@ brand: false
 To update the extension to the latest version, run:
 
 ```bash
-quarto update royfrancis/quarto-kelp
+quarto update royfrancis/quarto-brand-kelp
 ```
 
-For examples, see the [documentation](https://royfrancis.github.io/quarto-kelp/).
+For examples, see the [documentation](https://royfrancis.github.io/quarto-brand-kelp/).
 
 ## Shortcodes
 
