@@ -1,5 +1,5 @@
 /* Cover gradient with kelp leaves in the corner below the title, the same drawing as the web title block. Skipped when a deck sets its own cover colour */
-.reveal:has(#title-slide[data-background-color="#0f766e"]) :is(.backgrounds, .pdf-page:first-child) > .slide-background:first-child {
+.reveal:has(#title-slide[data-background-color="#0f766e"]) :is(.backgrounds, .pdf-page:first-child, .scroll-page:first-child .scroll-page-content) > .slide-background:first-child {
   background-image: linear-gradient(90deg, rgb(0 0 0 / 0.45), transparent), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 7"><path fill="rgb(45, 212, 191)" fill-opacity="0.2" d="M4 2a1 1 0 0 1 1 1a1 1 0 0 1-1-1M2 3a1 1 0 0 1 1 1a1 1 0 0 1-1-1M2 6a1 1 0 0 1-1 1a1 1 0 0 1 1-1M4 6a1 1 0 0 1 1 1a1 1 0 0 1-1-1"/><path fill="rgb(45, 212, 191)" fill-opacity="0.3" d="M4 2a1 1 0 0 1-1 1a1 1 0 0 1 1-1M2 4a1 1 0 0 1 1 1a1 1 0 0 1-1-1"/><path fill="rgb(45, 212, 191)" fill-opacity="0.5" d="M4 6a1 1 0 0 1-1 1a1 1 0 0 1 1-1"/><path fill="rgb(45, 212, 191)" fill-opacity="0.6" d="M6 3a1 1 0 0 1 1 1a1 1 0 0 1-1-1"/><path fill="rgb(45, 212, 191)" fill-opacity="0.7" d="M6 0a1 1 0 0 1 1 1a1 1 0 0 1-1-1M8 2a1 1 0 0 1-1 1a1 1 0 0 1 1-1M8 3a1 1 0 0 1 1 1a1 1 0 0 1-1-1M4 4a1 1 0 0 1 1 1a1 1 0 0 1-1-1"/><path fill="rgb(45, 212, 191)" fill-opacity="0.8" d="M6 3a1 1 0 0 1-1 1a1 1 0 0 1 1-1M8 6a1 1 0 0 1-1 1a1 1 0 0 1 1-1"/><path fill="rgb(45, 212, 191)" fill-opacity="1" d="M8 0a1 1 0 0 1-1 1a1 1 0 0 1 1-1M6 1a1 1 0 0 1 1 1a1 1 0 0 1-1-1M10 3a1 1 0 0 1-1 1a1 1 0 0 1 1-1M8 4a1 1 0 0 1-1 1a1 1 0 0 1 1-1M6 5a1 1 0 0 1 1 1a1 1 0 0 1-1-1M8 5a1 1 0 0 1 1 1a1 1 0 0 1-1-1M10 6a1 1 0 0 1-1 1a1 1 0 0 1 1-1"/><path fill="rgb(27, 156, 142)" fill-opacity="0.1" d="M2 2a1 1 0 0 1 1 1a1 1 0 0 1-1-1M2 3a1 1 0 0 1-1 1a1 1 0 0 1 1-1M0 4a1 1 0 0 1 1 1a1 1 0 0 1-1-1M4 4a1 1 0 0 1-1 1a1 1 0 0 1 1-1M0 6a1 1 0 0 1 1 1a1 1 0 0 1-1-1"/><path fill="rgb(27, 156, 142)" fill-opacity="0.2" d="M2 5a1 1 0 0 1-1 1a1 1 0 0 1 1-1"/><path fill="rgb(27, 156, 142)" fill-opacity="0.3" d="M4 3a1 1 0 0 1 1 1a1 1 0 0 1-1-1M4 5a1 1 0 0 1-1 1a1 1 0 0 1 1-1"/><path fill="rgb(27, 156, 142)" fill-opacity="0.4" d="M4 3a1 1 0 0 1-1 1a1 1 0 0 1 1-1M4 5a1 1 0 0 1 1 1a1 1 0 0 1-1-1"/><path fill="rgb(27, 156, 142)" fill-opacity="0.5" d="M6 4a1 1 0 0 1 1 1a1 1 0 0 1-1-1"/><path fill="rgb(27, 156, 142)" fill-opacity="0.6" d="M6 2a1 1 0 0 1-1 1a1 1 0 0 1 1-1"/><path fill="rgb(27, 156, 142)" fill-opacity="0.7" d="M8 1a1 1 0 0 1-1 1a1 1 0 0 1 1-1M8 5a1 1 0 0 1-1 1a1 1 0 0 1 1-1"/><path fill="rgb(27, 156, 142)" fill-opacity="0.8" d="M8 4a1 1 0 0 1 1 1a1 1 0 0 1-1-1M6 6a1 1 0 0 1-1 1a1 1 0 0 1 1-1"/><path fill="rgb(27, 156, 142)" fill-opacity="1" d="M6 2a1 1 0 0 1 1 1a1 1 0 0 1-1-1M8 3a1 1 0 0 1-1 1a1 1 0 0 1 1-1M6 4a1 1 0 0 1-1 1a1 1 0 0 1 1-1M10 5a1 1 0 0 1-1 1a1 1 0 0 1 1-1M6 6a1 1 0 0 1 1 1a1 1 0 0 1-1-1M8 6a1 1 0 0 1 1 1a1 1 0 0 1-1-1"/><path fill="rgb(251, 191, 36)" fill-opacity="0.1" d="M2 5a1 1 0 0 1 1 1a1 1 0 0 1-1-1"/><path fill="rgb(251, 191, 36)" fill-opacity="0.8" d="M6 5a1 1 0 0 1-1 1a1 1 0 0 1 1-1"/><path fill="rgb(251, 191, 36)" fill-opacity="1" d="M10 4a1 1 0 0 1-1 1a1 1 0 0 1 1-1"/><path fill="rgb(251, 191, 36)" fill-opacity="1" d="M9.22 1.5a.28.28 0 0 1 .56 0a.28.28 0 0 1-.56 0"/></svg>');
   background-position: 0 0, 100% 100%;
   background-size: auto, auto 35%;
@@ -7,12 +7,18 @@
 }
 
 .reveal .slides {
-  .largest { font-size: 2em; }
-  .larger { font-size: 1.5em; }
-  .large { font-size: 1.25em; }
-  .small { font-size: 0.875em; }
-  :is(span, div).smaller { font-size: 0.75em; }
-  .smallest { font-size: 0.625em; }
+  h1 { font-size: 2.488em; }
+  h2 { font-size: 2.074em; }
+  h3 { font-size: 1.728em; }
+  h4 { font-size: 1.44em; }
+  h5 { font-size: 1.2em; }
+  h6 { font-size: 1em; }
+  .largest { font-size: 1.728em; }
+  .larger { font-size: 1.44em; }
+  .large { font-size: 1.2em; }
+  .small { font-size: 0.833em; }
+  :is(span, div).smaller { font-size: 0.694em; }
+  .smallest { font-size: 0.579em; }
   span:is(.left, .center, .right) { display: block; }
   :is(span, div).center { text-align: center; }
   .right { text-align: right; }
@@ -24,6 +30,15 @@
   pre > code { max-height: 560px; }
   :is(div.sourceCode, pre:not(.sourceCode)) { margin-block: 0.5em; }
   kbd { font-size: 0.75em; padding: 0.1em 0.4em; }
+  table { font-size: 0.8em; }
+  blockquote {
+    padding: 0.5rem 1.25rem;
+    color: inherit;
+    font-size: inherit;
+    background: rgb(100 116 139 / 0.08);
+    border-left: 0.2rem solid var(--brand-teal);
+    border-radius: 0 6px 6px 0;
+  }
   :is(.btn, .badge) { display: inline-block; font-weight: 600; }
   .btn { padding: 0.4em 1em; font-size: 0.8em; line-height: 1.4; border: 1px solid; border-radius: 0.4em; }
   .badge { padding: 0.35em 0.65em; font-size: 0.65em; line-height: 1; vertical-align: 0.15em; background: rgb(100 116 139 / 0.3); border-radius: 0.35em; }
@@ -32,4 +47,14 @@
   :is(.btn-secondary, .badge-secondary) { color: var(--brand-white); background: color-mix(in srgb, var(--brand-white) 25%, var(--brand-teal)); }
   :is(.btn-tertiary, .badge-tertiary) { color: var(--brand-slate-900); background: color-mix(in srgb, var(--brand-white) 75%, var(--brand-teal)); }
   [style*="background-color"] { color: var(--brand-slate-900); }
+
+  /* Callouts show their type in the title tint, with a neutral border and icons in the text colour */
+  .callout-note { --type: color-mix(in srgb, var(--brand-teal), var(--brand-sky)); --icon: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" height="16" width="16" viewBox="0 0 512 512"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM216 336h24V272H216c-13.3 0-24-10.7-24-24s10.7-24 24-24h48c13.3 0 24 10.7 24 24v88h8c13.3 0 24 10.7 24 24s-10.7 24-24 24H216c-13.3 0-24-10.7-24-24s10.7-24 24-24zm40-208a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></svg>'); }
+  .callout-tip { --type: var(--brand-teal); --icon: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" height="16" width="12" viewBox="0 0 384 512"><path d="M272 384c9.6-31.9 29.5-59.1 49.2-86.2l0 0c5.2-7.1 10.4-14.2 15.4-21.4c19.8-28.5 31.4-63 31.4-100.3C368 78.8 289.2 0 192 0S16 78.8 16 176c0 37.3 11.6 71.9 31.4 100.3c5 7.2 10.2 14.3 15.4 21.4l0 0c19.8 27.1 39.7 54.4 49.2 86.2H272zM192 512c44.2 0 80-35.8 80-80V416H112v16c0 44.2 35.8 80 80 80zM112 176c0 8.8-7.2 16-16 16s-16-7.2-16-16c0-61.9 50.1-112 112-112c8.8 0 16 7.2 16 16s-7.2 16-16 16c-44.2 0-80 35.8-80 80z"/></svg>'); }
+  .callout-important { --type: var(--brand-rose); --icon: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" height="16" width="16" viewBox="0 0 512 512"><path fill-rule="evenodd" d="M64 0h384a64 64 0 0 1 64 64v384a64 64 0 0 1-64 64H64a64 64 0 0 1-64-64V64A64 64 0 0 1 64 0zM256 112a32 32 0 0 1 32 32v128a32 32 0 0 1-64 0V144a32 32 0 0 1 32-32zM256 336a40 40 0 1 1 0 80a40 40 0 1 1 0-80z"/></svg>'); }
+  .callout-caution { --type: var(--brand-amber); --icon: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" height="16" width="16" viewBox="0 0 512 512"><path d="M256 32c14.2 0 27.3 7.5 34.5 19.8l216 368c7.3 12.4 7.3 27.7 .2 40.1S486.3 480 472 480H40c-14.3 0-27.6-7.7-34.7-20.1s-7-27.8 .2-40.1l216-368C228.7 39.5 241.8 32 256 32zm0 128c-13.3 0-24 10.7-24 24V296c0 13.3 10.7 24 24 24s24-10.7 24-24V184c0-13.3-10.7-24-24-24zm32 224a32 32 0 1 0 -64 0 32 32 0 1 0 64 0z"/></svg>'); }
+  .callout-warning { --type: var(--brand-sand); --icon: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" height="16" width="16" viewBox="0 0 512 512"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zm0-384c13.3 0 24 10.7 24 24V264c0 13.3-10.7 24-24 24s-24-10.7-24-24V152c0-13.3 10.7-24 24-24zM224 352a32 32 0 1 1 64 0 32 32 0 1 1 -64 0z"/></svg>'); }
+  .callout.callout:is(.callout-style-default, .callout-style-simple) { border: 1px solid rgb(100 116 139 / 0.3); border-radius: 6px; }
+  .callout.callout-style-default div.callout-title.callout-title { color: var(--r-main-color); background: color-mix(in srgb, var(--type) 20%, var(--r-background-color)); }
+  .callout.callout .callout-icon::before { background: currentcolor; mask: var(--icon) 0 0 / 1.25em 1.25em no-repeat; }
 }

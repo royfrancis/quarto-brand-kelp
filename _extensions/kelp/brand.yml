@@ -86,7 +86,7 @@ typography:
     - family: Sora
       source: google
       weight: [500, 600, 700]
-    - family: Fira Mono
+    - family: Spline Sans Mono
       source: google
       weight: [400, 500, 700]
 
@@ -101,7 +101,7 @@ typography:
       light: slate-900
       dark: slate-50
   monospace:
-    family: Fira Mono
+    family: Spline Sans Mono
     weight: 400
   monospace-inline:
     color:
@@ -127,8 +127,15 @@ typography:
 
 defaults:
   bootstrap:
-    # Set here because the website defaults would otherwise win, translucent to suit both modes
-    functions: "$border-color: rgba(#64748b, 0.3);"
+    # Set here because the website defaults would otherwise win. The border is translucent to suit both modes
+    functions: |
+      $border-color: rgba(#64748b, 0.3);
+      $h1-font-size: 2.488rem;
+      $h2-font-size: 2.074rem;
+      $h3-font-size: 1.728rem;
+      $h4-font-size: 1.44rem;
+      $h5-font-size: 1.2rem;
+      $h6-font-size: 1rem;
     defaults:
       # Web-only sizes, kept here so that slides keep their own scale
       font-size-base: "1rem"
@@ -142,9 +149,13 @@ defaults:
       navbar-hl: "$brand-white"
       quarto-search-collapse-icon-size: "1.1rem"
       sidebar-bg: "$body-bg"
-      callout-color-note: "$info"
+      callout-border-width: "1px"
+      # Notes lean towards the brand color but differ from tips, which use the success color
+      callout-color-note: "mix($primary, $info)"
       callout-color-tip: "$success"
       callout-color-important: "$danger"
+      callout-color-caution: "$brand-amber"
+      callout-color-warning: "$brand-sand"
     rules: |
       /* One colour with a darkening fade across navbar and title block, low specificity keeps title-block-banner settings working. Dark mode is compiled separately, so it is detected from the background */
       $banner: $brand-teal;
@@ -243,15 +254,45 @@ defaults:
         }
       }
 
-      /* Text sizes */
-      .largest { font-size: 2em; }
-      .larger { font-size: 1.5em; }
-      .large { font-size: 1.25em; }
-      .smaller { font-size: 0.75em; }
-      .smallest { font-size: 0.625em; }
+      /* Text sizes, on the same scale as the headings */
+      .largest { font-size: 1.728em; }
+      .larger { font-size: 1.44em; }
+      .large { font-size: 1.2em; }
+      .small { font-size: 0.833em; }
+      .smaller { font-size: 0.694em; }
+      .smallest { font-size: 0.579em; }
+
+      /* Roomier lines in the table of contents */
+      .sidebar nav[role="doc-toc"] > ul li a { line-height: 1.2rem; }
+
+      /* Table header has a light tint instead of a line above it, translucent to suit both modes. Tables without a header keep the line */
+      .table:has(> thead) { border-top-width: 0; }
+      .table > thead { background-color: rgba($brand-slate-500, 0.08); }
+      main table { font-size: 0.85em; }
+
+      /* Quotes have a line in the primary color and the same tint as table headers */
+      main .blockquote {
+        padding: 0.75rem 1.25rem;
+        color: $body-color;
+        background-color: rgba($brand-slate-500, 0.08);
+        border-left: 0.2rem solid $primary;
+        border-radius: 0 $border-radius $border-radius 0;
+      }
+      main .blockquote > :last-child { margin-bottom: 0; }
 
       /* Buttons, badges and alerts */
       main .btn:where(:not([class*="btn-outline"], .btn-link)) { --bs-btn-border-color: #{$border-color}; }
+      /* A button without a color class gets a stronger outline and a light tint on hover, and a deeper tint when pressed */
+      main .btn:where(:not([class*="btn-outline"], .btn-link, .btn-primary, .btn-secondary, .btn-tertiary, .btn-success, .btn-info, .btn-warning, .btn-danger, .btn-light, .btn-dark)) {
+        --bs-btn-hover-color: #{$body-color};
+        --bs-btn-hover-bg: #{rgba($secondary, 0.14)};
+        --bs-btn-hover-border-color: #{$secondary};
+        --bs-btn-active-color: #{$body-color};
+        --bs-btn-active-bg: #{rgba($secondary, 0.26)};
+        --bs-btn-active-border-color: #{$secondary};
+        --bs-btn-disabled-color: #{$body-color};
+        --bs-btn-disabled-border-color: #{$border-color};
+      }
       main .btn { --bs-btn-border-radius: 0.4em; } /* scales with button size */
       main p > .btn { margin-block: 0.2rem; }
       .btn-xs { --bs-btn-padding-y: 0.1rem; --bs-btn-padding-x: 0.5rem; --bs-btn-font-size: 0.75rem; }
@@ -284,6 +325,23 @@ defaults:
       /* Inline backgrounds are picked against light mode text */
       main [style*="background-color"] { color: $brand-slate-900; }
 
+      /* Callouts show their type in the header tint, with a neutral border and icons in the text color */
+      div.callout.callout.callout { border-color: $border-color; border-radius: $border-radius; }
+      $callout-icons: (
+        "note": '<svg xmlns="http://www.w3.org/2000/svg" height="16" width="16" fill="currentColor" viewBox="0 0 512 512"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM216 336h24V272H216c-13.3 0-24-10.7-24-24s10.7-24 24-24h48c13.3 0 24 10.7 24 24v88h8c13.3 0 24 10.7 24 24s-10.7 24-24 24H216c-13.3 0-24-10.7-24-24s10.7-24 24-24zm40-208a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></svg>',
+        "tip": '<svg xmlns="http://www.w3.org/2000/svg" height="16" width="12" fill="currentColor" viewBox="0 0 384 512"><path d="M272 384c9.6-31.9 29.5-59.1 49.2-86.2l0 0c5.2-7.1 10.4-14.2 15.4-21.4c19.8-28.5 31.4-63 31.4-100.3C368 78.8 289.2 0 192 0S16 78.8 16 176c0 37.3 11.6 71.9 31.4 100.3c5 7.2 10.2 14.3 15.4 21.4l0 0c19.8 27.1 39.7 54.4 49.2 86.2H272zM192 512c44.2 0 80-35.8 80-80V416H112v16c0 44.2 35.8 80 80 80zM112 176c0 8.8-7.2 16-16 16s-16-7.2-16-16c0-61.9 50.1-112 112-112c8.8 0 16 7.2 16 16s-7.2 16-16 16c-44.2 0-80 35.8-80 80z"/></svg>',
+        "warning": '<svg xmlns="http://www.w3.org/2000/svg" height="16" width="16" fill="currentColor" viewBox="0 0 512 512"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zm0-384c13.3 0 24 10.7 24 24V264c0 13.3-10.7 24-24 24s-24-10.7-24-24V152c0-13.3 10.7-24 24-24zM224 352a32 32 0 1 1 64 0 32 32 0 1 1 -64 0z"/></svg>',
+        "caution": '<svg xmlns="http://www.w3.org/2000/svg" height="16" width="16" fill="currentColor" viewBox="0 0 512 512"><path d="M256 32c14.2 0 27.3 7.5 34.5 19.8l216 368c7.3 12.4 7.3 27.7 .2 40.1S486.3 480 472 480H40c-14.3 0-27.6-7.7-34.7-20.1s-7-27.8 .2-40.1l216-368C228.7 39.5 241.8 32 256 32zm0 128c-13.3 0-24 10.7-24 24V296c0 13.3 10.7 24 24 24s24-10.7 24-24V184c0-13.3-10.7-24-24-24zm32 224a32 32 0 1 0 -64 0 32 32 0 1 0 64 0z"/></svg>',
+        "important": '<svg xmlns="http://www.w3.org/2000/svg" height="16" width="16" fill="currentColor" viewBox="0 0 512 512"><path fill-rule="evenodd" d="M64 0h384a64 64 0 0 1 64 64v384a64 64 0 0 1-64 64H64a64 64 0 0 1-64-64V64A64 64 0 0 1 64 0zM256 112a32 32 0 0 1 32 32v128a32 32 0 0 1-64 0V144a32 32 0 0 1 32-32zM256 336a40 40 0 1 1 0 80a40 40 0 1 1 0-80z"/></svg>'
+      );
+      @each $name, $icon in $callout-icons {
+        div.callout-#{$name}.callout .callout-icon::before {
+          background-image: url('data:image/svg+xml,#{str-replace($icon, "currentColor", colorToRGB($body-color))}');
+        }
+      }
+      /* Same icon spacing as the other types, the selector matches the exception made by Quarto */
+      .callout.callout-style-default.callout-caution:not(.no-icon) div.callout-icon-container { padding: 0.1em 0.35em 0 0; }
+
       /* Code blocks inside lists and tables have no inline code background */
       pre.sourceCode code.sourceCode { background-color: transparent; }
 
@@ -302,7 +360,9 @@ defaults:
           light: arrow
           dark: nord
       revealjs:
-        fontsize: 24px
+        width: 1280
+        height: 720
+        fontsize: 26px
         title-slide-attributes:
           data-background-color: "#0f766e"
         revealjs-plugins:
