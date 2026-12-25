@@ -1,0 +1,404 @@
+---
+title: Brand guidelines
+subtitle: "Colors, type and motif of the Kelp theme"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    smooth-scroll: true
+    grid:
+      body-width: 900px
+    include-in-header:
+      text: |
+        <style>
+        .kb-lede { max-width: 38ch; margin-block: 0.5rem 2.5rem; font-family: Sora, sans-serif; font-size: clamp(1.3rem, 3vw, 1.75rem); font-weight: 500; line-height: 1.4; }
+        .kb-hex { font-family: var(--bs-font-monospace); font-size: 0.8rem; font-weight: 400; }
+        .kb-name { display: block; font-family: Sora, sans-serif; font-weight: 600; }
+
+        /* Shared leaf drawing, coloured by the element that holds it */
+        .kb-leaf { fill: var(--leaf); }
+        .kb-muted { fill: color-mix(in srgb, var(--leaf) 40%, var(--banner)); }
+        .kb-accent { fill: var(--accent); }
+        .kb-teal { --banner: var(--brand-teal); --leaf: var(--brand-teal-light); --accent: var(--brand-sand); }
+        .kb-olive { --banner: var(--brand-olive); --leaf: var(--brand-olive-light); --accent: var(--brand-teal-light); }
+
+        /* Core colours */
+        .kb-core { display: grid; grid-template: repeat(2, 11rem) / 2fr 1fr 1fr; margin-block: 1.5rem; overflow: hidden; border-radius: 0.5rem; }
+        .kb-core > div { position: relative; padding: 1.1rem 1.25rem; color: var(--ink); background: var(--swatch); }
+        .kb-core > div:nth-child(1) { grid-row: span 2; }
+        .kb-core > div:nth-child(2) { grid-column: span 2; }
+        .kb-core .kb-name { font-size: 1.15rem; }
+        .kb-core div:nth-child(1) .kb-name { font-size: 1.75rem; }
+        .kb-core p { max-width: 24ch; margin: 0.5rem 0 0; font-size: 0.875rem; line-height: 1.5; }
+        .kb-core svg { position: absolute; right: 0; bottom: 0; height: 52%; }
+
+        /* Neutral ramps */
+        .kb-ramp { display: flex; margin-block: 1rem; overflow: hidden; border: 1px solid var(--bs-border-color); border-radius: 0.5rem; }
+        .kb-ramp > div { display: flex; flex: 1; flex-direction: column; justify-content: flex-end; min-height: 8rem; padding: 0.7rem; color: var(--ink); background: var(--swatch); }
+        .kb-ramp .kb-name { font-size: 0.8rem; }
+        .kb-ramp .kb-hex { font-size: 0.72rem; }
+
+        /* Light and dark pairs, drawn as the leaf pair of the motif */
+        .kb-pairs { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 2rem; margin-block: 1.5rem; }
+        .kb-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; }
+        .kb-pair i { aspect-ratio: 1; background: var(--swatch); border-radius: 0 100%; }
+        .kb-pair i + i { border-radius: 100% 0; }
+        .kb-pair div { padding-top: 0.6rem; }
+        .kb-pair div + div { text-align: right; }
+        .kb-pair .kb-name { font-size: 0.875rem; }
+        .kb-pair p { grid-column: span 2; margin: 0.5rem 0 0; font-size: 0.875rem; line-height: 1.5; }
+
+        /* Role table */
+        .kb-chip { display: inline-block; width: 1.1rem; height: 1.1rem; margin-right: 0.5rem; vertical-align: -0.2rem; background: var(--swatch); border: 1px solid var(--bs-border-color); border-radius: 0 100%; }
+        .kb-ratio { margin-left: 0.35rem; color: var(--bs-secondary); font-size: 0.8rem; white-space: nowrap; }
+
+        /* Sample pages with fixed colours, so that both modes show side by side */
+        .kb-two { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-block: 1.5rem; }
+        .kb-page { overflow: hidden; color: var(--fg); background: var(--bg); border: 1px solid var(--bs-border-color); border-radius: 0.5rem; }
+        .kb-light { --bg: var(--brand-slate-50); --fg: var(--brand-slate-900); --head: var(--brand-slate-900); --link: var(--brand-teal); --code: var(--brand-amber); --code-bg: var(--brand-slate-100); --block: var(--brand-white); }
+        .kb-dark { --bg: var(--brand-charcoal); --fg: var(--brand-slate-200); --head: var(--brand-slate-50); --link: var(--brand-olive-light); --code: var(--brand-sand); --code-bg: var(--brand-graphite); --block: var(--brand-obsidian); }
+        .kb-banner { position: relative; display: flex; align-items: center; min-height: 6.5rem; padding: 1rem 1.25rem; color: var(--brand-white); font-family: Sora, sans-serif; font-size: 1.25rem; font-weight: 600; background: linear-gradient(90deg, rgb(0 0 0 / 0.45), transparent) var(--banner); }
+        .kb-banner svg { position: absolute; right: 0; bottom: 0; height: 100%; }
+        .kb-body { padding: 1.25rem; }
+        .kb-body p { margin-bottom: 0.9rem; }
+        .kb-body .kb-name { margin-bottom: 0.4rem; color: var(--head); font-size: 1.15rem; }
+        .kb-body u { color: var(--link); font-weight: 500; }
+        .kb-body code, .kb-body code:not(.sourceCode) { padding: 0.15em 0.35em; color: var(--code); background: var(--code-bg); border-radius: 0.25rem; }
+        .kb-body .kb-block { padding: 0.75rem 1rem; color: var(--fg); font-family: var(--bs-font-monospace); font-size: 0.875rem; background: var(--block); border: 1px solid var(--bs-border-color); border-radius: 0.25rem; }
+        .kb-body dl { display: grid; grid-template-columns: auto 1fr; gap: 0.2rem 1rem; margin: 1.25rem 0 0; font-size: 0.8rem; }
+        .kb-body dt { font-weight: 600; }
+        .kb-body dd { margin: 0; }
+
+        /* Type specimens */
+        .kb-type { display: grid; grid-template-columns: 13rem 1fr; gap: 0 2rem; align-items: center; padding-block: 1.75rem; border-top: 1px solid var(--bs-border-color); font-family: var(--face); }
+        .kb-type:last-child { border-bottom: 1px solid var(--bs-border-color); }
+        .kb-type .kb-aa { color: var(--bs-primary); font-size: 8rem; line-height: 1; }
+        .kb-type .kb-face { margin: 0; font-size: 1.75rem; line-height: 1.3; }
+        .kb-type .kb-role { margin: 0 0 0.75rem; font-family: var(--bs-body-font-family); }
+        .kb-type .kb-glyphs { margin: 0 0 0.75rem; line-height: 1.6; overflow-wrap: anywhere; }
+        .kb-weights { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin: 0; }
+
+        /* Motif construction */
+        .kb-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-block: 1.5rem; }
+        .kb-tiles svg { display: block; width: 100%; background: var(--banner); border-radius: 0.5rem; }
+        .kb-tiles .kb-guide { fill: none; stroke: rgb(255 255 255 / 0.35); stroke-width: 0.012; stroke-dasharray: 0.04; }
+        .kb-tiles p { margin: 0.6rem 0 0; font-size: 0.875rem; line-height: 1.5; }
+        .kb-wide .kb-banner { min-height: 11rem; font-size: 1.5rem; border-radius: 0.5rem; }
+
+        .kb-alerts p { margin: 0; }
+
+        /* Contrast examples */
+        .kb-sample { display: flex; align-items: center; justify-content: center; min-height: 7rem; padding: 1rem; color: var(--ink); font-size: 1.25rem; font-weight: 600; text-align: center; background: var(--swatch); border: 1px solid var(--bs-border-color); border-radius: 0.5rem; }
+        .kb-two figcaption { margin-top: 0.5rem; color: var(--bs-body-color); font-size: 0.875rem; }
+        .kb-two figure { margin: 0; }
+
+        @media (max-width: 991.98px) {
+          .kb-core { grid-template: 18rem 9rem 11rem / 1fr 1fr; }
+          .kb-core > div:nth-child(1) { grid-row: auto; grid-column: span 2; }
+          .kb-ramp { flex-direction: column; }
+          .kb-ramp > div { flex-direction: row; align-items: center; justify-content: space-between; min-height: 3.25rem; }
+          .kb-two { grid-template-columns: 1fr; }
+          .kb-roles { font-size: 0.875rem; }
+          .kb-chip { margin-right: 0.3rem; }
+          .kb-sample { min-height: 6rem; padding: 0.75rem; font-size: 1rem; }
+          .kb-contrast { grid-template-columns: 1fr 1fr; gap: 1rem; }
+          .kb-type { grid-template-columns: 1fr; }
+          .kb-type .kb-aa { margin-bottom: 0.75rem; font-size: 6rem; }
+          .kb-tiles { grid-template-columns: 1fr 1fr; }
+        }
+        </style>
+---
+
+```{=html}
+<svg width="0" height="0" style="position: absolute" aria-hidden="true"><symbol id="kb-leaves" viewBox="0 0 10 7">
+<path class="kb-leaf" fill-opacity="0.2" d="M4 2a1 1 0 0 1 1 1a1 1 0 0 1-1-1M2 3a1 1 0 0 1 1 1a1 1 0 0 1-1-1M2 6a1 1 0 0 1-1 1a1 1 0 0 1 1-1M4 6a1 1 0 0 1 1 1a1 1 0 0 1-1-1"/>
+<path class="kb-leaf" fill-opacity="0.3" d="M4 2a1 1 0 0 1-1 1a1 1 0 0 1 1-1M2 4a1 1 0 0 1 1 1a1 1 0 0 1-1-1"/>
+<path class="kb-leaf" fill-opacity="0.5" d="M4 6a1 1 0 0 1-1 1a1 1 0 0 1 1-1"/>
+<path class="kb-leaf" fill-opacity="0.6" d="M6 3a1 1 0 0 1 1 1a1 1 0 0 1-1-1"/>
+<path class="kb-leaf" fill-opacity="0.7" d="M6 0a1 1 0 0 1 1 1a1 1 0 0 1-1-1M8 2a1 1 0 0 1-1 1a1 1 0 0 1 1-1M8 3a1 1 0 0 1 1 1a1 1 0 0 1-1-1M4 4a1 1 0 0 1 1 1a1 1 0 0 1-1-1"/>
+<path class="kb-leaf" fill-opacity="0.8" d="M6 3a1 1 0 0 1-1 1a1 1 0 0 1 1-1M8 6a1 1 0 0 1-1 1a1 1 0 0 1 1-1"/>
+<path class="kb-leaf" fill-opacity="1" d="M8 0a1 1 0 0 1-1 1a1 1 0 0 1 1-1M6 1a1 1 0 0 1 1 1a1 1 0 0 1-1-1M10 3a1 1 0 0 1-1 1a1 1 0 0 1 1-1M8 4a1 1 0 0 1-1 1a1 1 0 0 1 1-1M6 5a1 1 0 0 1 1 1a1 1 0 0 1-1-1M8 5a1 1 0 0 1 1 1a1 1 0 0 1-1-1M10 6a1 1 0 0 1-1 1a1 1 0 0 1 1-1"/>
+<path class="kb-muted" fill-opacity="0.1" d="M2 2a1 1 0 0 1 1 1a1 1 0 0 1-1-1M2 3a1 1 0 0 1-1 1a1 1 0 0 1 1-1M0 4a1 1 0 0 1 1 1a1 1 0 0 1-1-1M4 4a1 1 0 0 1-1 1a1 1 0 0 1 1-1M0 6a1 1 0 0 1 1 1a1 1 0 0 1-1-1"/>
+<path class="kb-muted" fill-opacity="0.2" d="M2 5a1 1 0 0 1-1 1a1 1 0 0 1 1-1"/>
+<path class="kb-muted" fill-opacity="0.3" d="M4 3a1 1 0 0 1 1 1a1 1 0 0 1-1-1M4 5a1 1 0 0 1-1 1a1 1 0 0 1 1-1"/>
+<path class="kb-muted" fill-opacity="0.4" d="M4 3a1 1 0 0 1-1 1a1 1 0 0 1 1-1M4 5a1 1 0 0 1 1 1a1 1 0 0 1-1-1"/>
+<path class="kb-muted" fill-opacity="0.5" d="M6 4a1 1 0 0 1 1 1a1 1 0 0 1-1-1"/>
+<path class="kb-muted" fill-opacity="0.6" d="M6 2a1 1 0 0 1-1 1a1 1 0 0 1 1-1"/>
+<path class="kb-muted" fill-opacity="0.7" d="M8 1a1 1 0 0 1-1 1a1 1 0 0 1 1-1M8 5a1 1 0 0 1-1 1a1 1 0 0 1 1-1"/>
+<path class="kb-muted" fill-opacity="0.8" d="M8 4a1 1 0 0 1 1 1a1 1 0 0 1-1-1M6 6a1 1 0 0 1-1 1a1 1 0 0 1 1-1"/>
+<path class="kb-muted" fill-opacity="1" d="M6 2a1 1 0 0 1 1 1a1 1 0 0 1-1-1M8 3a1 1 0 0 1-1 1a1 1 0 0 1 1-1M6 4a1 1 0 0 1-1 1a1 1 0 0 1 1-1M10 5a1 1 0 0 1-1 1a1 1 0 0 1 1-1M6 6a1 1 0 0 1 1 1a1 1 0 0 1-1-1M8 6a1 1 0 0 1 1 1a1 1 0 0 1-1-1"/>
+<path class="kb-accent" fill-opacity="0.1" d="M2 5a1 1 0 0 1 1 1a1 1 0 0 1-1-1"/>
+<path class="kb-accent" fill-opacity="0.8" d="M6 5a1 1 0 0 1-1 1a1 1 0 0 1 1-1"/>
+<path class="kb-accent" fill-opacity="1" d="M10 4a1 1 0 0 1-1 1a1 1 0 0 1 1-1"/>
+<path class="kb-accent" fill-opacity="1" d="M9.22 1.5a.28.28 0 0 1 .56 0a.28.28 0 0 1-.56 0"/>
+</symbol></svg>
+```
+
+::: {.kb-lede}
+Deep teal, cool slate and a spark of amber, set in geometric type.
+:::
+
+Kelp is a high-contrast brand for Quarto documents, websites and presentations. This page shows what it is made of and how the parts fit together.
+
+## Core colors
+
+Teal leads. In light mode it fills the banner and navbar and colors the links, and it is the cover color of every presentation. Amber and sand are highlights, so use them in small amounts.
+
+```{=html}
+<div class="kb-core">
+<div class="kb-teal" style="--swatch: var(--brand-teal); --ink: var(--brand-white)">
+<span class="kb-name">teal</span><span class="kb-hex">{{< brand color teal >}}</span>
+<p>Banners, and primary color in light mode</p>
+<svg viewBox="0 0 10 7" aria-hidden="true"><use href="#kb-leaves"/></svg>
+</div>
+<div style="--swatch: var(--brand-teal-light); --ink: var(--brand-slate-900)">
+<span class="kb-name">teal-light</span><span class="kb-hex">{{< brand color teal-light >}}</span>
+<p>Leaves, and primary color in dark mode</p>
+</div>
+<div style="--swatch: var(--brand-amber); --ink: var(--brand-white)">
+<span class="kb-name">amber</span><span class="kb-hex">{{< brand color amber >}}</span>
+<p>Highlights in light mode</p>
+</div>
+<div style="--swatch: var(--brand-sand); --ink: var(--brand-slate-900)">
+<span class="kb-name">sand</span><span class="kb-hex">{{< brand color sand >}}</span>
+<p>Leaf accents, and highlights in dark mode</p>
+</div>
+</div>
+```
+
+## Neutrals
+
+Slate carries text, borders and light surfaces.
+
+```{=html}
+<div class="kb-ramp">
+<div style="--swatch: var(--brand-slate-900); --ink: var(--brand-white)"><span class="kb-name">slate-900</span><span class="kb-hex">{{< brand color slate-900 >}}</span></div>
+<div style="--swatch: var(--brand-slate-700); --ink: var(--brand-white)"><span class="kb-name">slate-700</span><span class="kb-hex">{{< brand color slate-700 >}}</span></div>
+<div style="--swatch: var(--brand-slate-500); --ink: var(--brand-white)"><span class="kb-name">slate-500</span><span class="kb-hex">{{< brand color slate-500 >}}</span></div>
+<div style="--swatch: var(--brand-slate-400); --ink: var(--brand-slate-900)"><span class="kb-name">slate-400</span><span class="kb-hex">{{< brand color slate-400 >}}</span></div>
+<div style="--swatch: var(--brand-slate-200); --ink: var(--brand-slate-900)"><span class="kb-name">slate-200</span><span class="kb-hex">{{< brand color slate-200 >}}</span></div>
+<div style="--swatch: var(--brand-slate-100); --ink: var(--brand-slate-900)"><span class="kb-name">slate-100</span><span class="kb-hex">{{< brand color slate-100 >}}</span></div>
+<div style="--swatch: var(--brand-slate-50); --ink: var(--brand-slate-900)"><span class="kb-name">slate-50</span><span class="kb-hex">{{< brand color slate-50 >}}</span></div>
+<div style="--swatch: var(--brand-white); --ink: var(--brand-slate-900)"><span class="kb-name">white</span><span class="kb-hex">{{< brand color white >}}</span></div>
+</div>
+```
+
+Three deeper tones build the surfaces of dark mode: `obsidian` for code blocks, `charcoal` for the page and `graphite` for inline code.
+
+```{=html}
+<div class="kb-ramp">
+<div style="--swatch: var(--brand-obsidian); --ink: var(--brand-slate-200)"><span class="kb-name">obsidian</span><span class="kb-hex">{{< brand color obsidian >}}</span></div>
+<div style="--swatch: var(--brand-charcoal); --ink: var(--brand-slate-200)"><span class="kb-name">charcoal</span><span class="kb-hex">{{< brand color charcoal >}}</span></div>
+<div style="--swatch: var(--brand-graphite); --ink: var(--brand-slate-200)"><span class="kb-name">graphite</span><span class="kb-hex">{{< brand color graphite >}}</span></div>
+</div>
+```
+
+## Supporting colors
+
+Each supporting color is a pair. The deeper one is on the left and the lighter one on the right.
+
+```{=html}
+<div class="kb-pairs">
+<div class="kb-pair">
+<i style="--swatch: var(--brand-olive)"></i><i style="--swatch: var(--brand-olive-light)"></i>
+<div><span class="kb-name">olive</span><span class="kb-hex">{{< brand color olive >}}</span></div>
+<div><span class="kb-name">olive-light</span><span class="kb-hex">{{< brand color olive-light >}}</span></div>
+<p>Olive takes over from teal in the dark mode banner. Olive-light colors dark mode links and leaves.</p>
+</div>
+<div class="kb-pair">
+<i style="--swatch: var(--brand-sky)"></i><i style="--swatch: var(--brand-sky-light)"></i>
+<div><span class="kb-name">sky</span><span class="kb-hex">{{< brand color sky >}}</span></div>
+<div><span class="kb-name">sky-light</span><span class="kb-hex">{{< brand color sky-light >}}</span></div>
+<p>Information and notes. Sky in light mode, sky-light in dark mode.</p>
+</div>
+<div class="kb-pair">
+<i style="--swatch: var(--brand-rose)"></i><i style="--swatch: var(--brand-rose-light)"></i>
+<div><span class="kb-name">rose</span><span class="kb-hex">{{< brand color rose >}}</span></div>
+<div><span class="kb-name">rose-light</span><span class="kb-hex">{{< brand color rose-light >}}</span></div>
+<p>Errors and important messages. Rose in light mode, rose-light in dark mode.</p>
+</div>
+</div>
+```
+
+## Color roles
+
+Choose a color by its role and it follows the reader's light or dark mode. The number is its contrast ratio against the page background.
+
+::: {.kb-roles}
+| Role | Light mode | Dark mode |
+|---|---|---|
+| Text | [[]{.kb-chip style="--swatch: var(--brand-slate-900)"}slate-900]{.text-nowrap} [14.0]{.kb-ratio} | [[]{.kb-chip style="--swatch: var(--brand-slate-200)"}slate-200]{.text-nowrap} [13.6]{.kb-ratio} |
+| Headings | [[]{.kb-chip style="--swatch: var(--brand-slate-900)"}slate-900]{.text-nowrap} [14.0]{.kb-ratio} | [[]{.kb-chip style="--swatch: var(--brand-slate-50)"}slate-50]{.text-nowrap} [16.0]{.kb-ratio} |
+| Links | [[]{.kb-chip style="--swatch: var(--brand-teal)"}teal]{.text-nowrap} [5.2]{.kb-ratio} | [[]{.kb-chip style="--swatch: var(--brand-olive-light)"}olive-light]{.text-nowrap} [10.4]{.kb-ratio} |
+| Primary | [[]{.kb-chip style="--swatch: var(--brand-teal)"}teal]{.text-nowrap} [5.2]{.kb-ratio} | [[]{.kb-chip style="--swatch: var(--brand-teal-light)"}teal-light]{.text-nowrap} [9.0]{.kb-ratio} |
+| Secondary | [[]{.kb-chip style="--swatch: var(--brand-slate-500)"}slate-500]{.text-nowrap} [4.5]{.kb-ratio} | [[]{.kb-chip style="--swatch: var(--brand-slate-400)"}slate-400]{.text-nowrap} [6.5]{.kb-ratio} |
+| Tertiary | [[]{.kb-chip style="--swatch: var(--brand-amber)"}amber]{.text-nowrap} [4.8]{.kb-ratio} | [[]{.kb-chip style="--swatch: var(--brand-sand)"}sand]{.text-nowrap} [10.1]{.kb-ratio} |
+| Success | [[]{.kb-chip style="--swatch: var(--brand-teal)"}teal]{.text-nowrap} [5.2]{.kb-ratio} | [[]{.kb-chip style="--swatch: var(--brand-teal-light)"}teal-light]{.text-nowrap} [9.0]{.kb-ratio} |
+| Info | [[]{.kb-chip style="--swatch: var(--brand-sky)"}sky]{.text-nowrap} [5.7]{.kb-ratio} | [[]{.kb-chip style="--swatch: var(--brand-sky-light)"}sky-light]{.text-nowrap} [7.8]{.kb-ratio} |
+| Warning | [[]{.kb-chip style="--swatch: var(--brand-amber)"}amber]{.text-nowrap} [4.8]{.kb-ratio} | [[]{.kb-chip style="--swatch: var(--brand-sand)"}sand]{.text-nowrap} [10.1]{.kb-ratio} |
+| Danger | [[]{.kb-chip style="--swatch: var(--brand-rose)"}rose]{.text-nowrap} [6.0]{.kb-ratio} | [[]{.kb-chip style="--swatch: var(--brand-rose-light)"}rose-light]{.text-nowrap} [6.2]{.kb-ratio} |
+:::
+
+## Light and dark
+
+The two modes share one layout and one set of fonts. Only the colors change.
+
+```{=html}
+<div class="kb-two">
+<div class="kb-page kb-light">
+<div class="kb-banner kb-teal">Light mode<svg viewBox="0 0 10 7" aria-hidden="true"><use href="#kb-leaves"/></svg></div>
+<div class="kb-body">
+<span class="kb-name">Heading</span>
+<p>Body text with <u>a link</u> and <code>inline code</code>.</p>
+<div class="kb-block">quarto render</div>
+<dl><dt>Banner</dt><dd>teal</dd><dt>Page</dt><dd>slate-50</dd><dt>Inline code</dt><dd>slate-100</dd><dt>Code block</dt><dd>white</dd></dl>
+</div>
+</div>
+<div class="kb-page kb-dark">
+<div class="kb-banner kb-olive">Dark mode<svg viewBox="0 0 10 7" aria-hidden="true"><use href="#kb-leaves"/></svg></div>
+<div class="kb-body">
+<span class="kb-name">Heading</span>
+<p>Body text with <u>a link</u> and <code>inline code</code>.</p>
+<div class="kb-block">quarto render</div>
+<dl><dt>Banner</dt><dd>olive</dd><dt>Page</dt><dd>charcoal</dd><dt>Inline code</dt><dd>graphite</dd><dt>Code block</dt><dd>obsidian</dd></dl>
+</div>
+</div>
+</div>
+```
+
+## Typography
+
+Three families, one job each. All are free from Google Fonts.
+
+```{=html}
+<div>
+<div class="kb-type" style="--face: 'Sora', sans-serif">
+<div class="kb-aa" style="font-weight: 600" aria-hidden="true">Aa</div>
+<div>
+<p class="kb-face" style="font-weight: 600">Sora</p>
+<p class="kb-role">Headings, at weight 600</p>
+<p class="kb-glyphs">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789</p>
+<p class="kb-weights"><span style="font-weight: 500">Medium 500</span><span style="font-weight: 600">SemiBold 600</span><span style="font-weight: 700">Bold 700</span></p>
+</div>
+</div>
+<div class="kb-type" style="--face: 'Plus Jakarta Sans', sans-serif">
+<div class="kb-aa" style="font-weight: 400" aria-hidden="true">Aa</div>
+<div>
+<p class="kb-face" style="font-weight: 400">Plus Jakarta Sans</p>
+<p class="kb-role">Body text at weight 400 and links at weight 500</p>
+<p class="kb-glyphs">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789</p>
+<p class="kb-weights"><span style="font-weight: 400">Regular 400</span><span style="font-weight: 500">Medium 500</span><span style="font-weight: 600">SemiBold 600</span><span style="font-weight: 700">Bold 700</span><span style="font-style: italic">Italic</span></p>
+</div>
+</div>
+<div class="kb-type" style="--face: 'Fira Mono', monospace">
+<div class="kb-aa" style="font-weight: 400" aria-hidden="true">Aa</div>
+<div>
+<p class="kb-face" style="font-weight: 400">Fira Mono</p>
+<p class="kb-role">Inline code and code blocks</p>
+<p class="kb-glyphs">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789</p>
+<p class="kb-weights"><span style="font-weight: 400">Regular 400</span><span style="font-weight: 500">Medium 500</span><span style="font-weight: 700">Bold 700</span></p>
+</div>
+</div>
+</div>
+```
+
+## Kelp leaves
+
+The leaves are the visual signature. They grow from the bottom right corner of the banner and thin out towards the title.
+
+```{=html}
+<div class="kb-tiles kb-teal">
+<div><svg viewBox="-.5 -.5 2 2" aria-hidden="true"><g class="kb-guide"><path d="M0 0h1v1h-1z"/><circle cx="0" cy="1" r="1"/><circle cx="1" cy="0" r="1"/></g><path class="kb-leaf" d="M0 0a1 1 0 0 1 1 1a1 1 0 0 1-1-1"/></svg><p><strong>One leaf</strong><br>Two circles overlap in a square tile.</p></div>
+<div><svg viewBox="-.5 -1 3 3" aria-hidden="true"><path class="kb-leaf" d="M0 0a1 1 0 0 1 1 1a1 1 0 0 1-1-1M2 0a1 1 0 0 1-1 1a1 1 0 0 1 1-1"/></svg><p><strong>A pair</strong><br>Neighboring leaves mirror each other.</p></div>
+<div><svg viewBox="-.5 -.5 3 3" aria-hidden="true"><path class="kb-leaf" d="M0 0a1 1 0 0 1 1 1a1 1 0 0 1-1-1M2 1a1 1 0 0 1-1 1a1 1 0 0 1 1-1"/><path class="kb-muted" d="M2 0a1 1 0 0 1-1 1a1 1 0 0 1 1-1M0 1a1 1 0 0 1 1 1a1 1 0 0 1-1-1"/></svg><p><strong>Depth</strong><br>Bright leaves sit among muted ones.</p></div>
+<div><svg viewBox="-.5 -.5 3 3" aria-hidden="true"><path class="kb-leaf" d="M0 1a1 1 0 0 1 1 1a1 1 0 0 1-1-1"/><path class="kb-accent" d="M2 1a1 1 0 0 1-1 1a1 1 0 0 1 1-1M1.22 .5a.28.28 0 0 1 .56 0a.28.28 0 0 1-.56 0"/></svg><p><strong>Accent</strong><br>A few leaves and one dot take the accent color.</p></div>
+</div>
+<div class="kb-two kb-wide">
+<div><div class="kb-banner kb-teal">Teal<svg viewBox="0 0 10 7" aria-hidden="true"><use href="#kb-leaves"/></svg></div></div>
+<div><div class="kb-banner kb-olive">Olive<svg viewBox="0 0 10 7" aria-hidden="true"><use href="#kb-leaves"/></svg></div></div>
+</div>
+```
+
+- Light mode uses teal with sand accents. Dark mode uses olive with teal-light accents.
+- Keep the leaves in the corner and clear of the title.
+- On small screens, the web banner drops the leaves and keeps the color.
+
+## Components
+
+Buttons and badges are tints of the banner color, so they turn from teal to olive in dark mode.
+
+[Primary]{.btn .btn-primary} [Secondary]{.btn .btn-secondary} [Tertiary]{.btn .btn-tertiary} [Default]{.btn}
+
+[Primary]{.badge .badge-primary} [Secondary]{.badge .badge-secondary} [Tertiary]{.badge .badge-tertiary} [Default]{.badge}
+
+Alerts and callouts use the color roles instead.
+
+:::: {.grid .kb-alerts}
+::: {.g-col-12 .g-col-md-6}
+::: {.alert .alert-success .mb-0}
+**Success** in teal
+:::
+:::
+::: {.g-col-12 .g-col-md-6}
+::: {.alert .alert-info .mb-0}
+**Info** in sky
+:::
+:::
+::: {.g-col-12 .g-col-md-6}
+::: {.alert .alert-warning .mb-0}
+**Warning** in amber or sand
+:::
+:::
+::: {.g-col-12 .g-col-md-6}
+::: {.alert .alert-danger .mb-0}
+**Danger** in rose
+:::
+:::
+::::
+
+::: {.callout-note}
+Notes use the info color.
+:::
+
+::: {.callout-tip}
+Tips use the success color.
+:::
+
+::: {.callout-important}
+Important callouts use the danger color.
+:::
+
+The [Report](report/index.qmd) and [Presentation](slides/index.qmd) show more components in context.
+
+## Contrast
+
+Aim for at least 4.5:1 for normal text, the WCAG AA level. Deep colors belong on light surfaces and light colors on dark ones.
+
+```{=html}
+<div class="kb-two kb-contrast">
+<figure><div class="kb-sample" style="--swatch: var(--brand-slate-50); --ink: var(--brand-teal)"><div><span class="text-nowrap">teal</span> on <span class="text-nowrap">slate-50</span></div></div><figcaption><i class="bi bi-check-lg" aria-hidden="true"></i> <strong>Do</strong>, 5.2:1</figcaption></figure>
+<figure><div class="kb-sample" style="--swatch: var(--brand-slate-50); --ink: var(--brand-teal-light)"><div><span class="text-nowrap">teal-light</span> on <span class="text-nowrap">slate-50</span></div></div><figcaption><i class="bi bi-x-lg" aria-hidden="true"></i> <strong>Avoid</strong>, 1.8:1</figcaption></figure>
+<figure><div class="kb-sample" style="--swatch: var(--brand-charcoal); --ink: var(--brand-teal-light)"><div><span class="text-nowrap">teal-light</span> on <span class="text-nowrap">charcoal</span></div></div><figcaption><i class="bi bi-check-lg" aria-hidden="true"></i> <strong>Do</strong>, 9.0:1</figcaption></figure>
+<figure><div class="kb-sample" style="--swatch: var(--brand-charcoal); --ink: var(--brand-teal)"><div><span class="text-nowrap">teal</span> on <span class="text-nowrap">charcoal</span></div></div><figcaption><i class="bi bi-x-lg" aria-hidden="true"></i> <strong>Avoid</strong>, 3.1:1</figcaption></figure>
+<figure><div class="kb-sample" style="--swatch: var(--brand-sand); --ink: var(--brand-slate-900)"><div><span class="text-nowrap">slate-900</span> on <span class="text-nowrap">sand</span></div></div><figcaption><i class="bi bi-check-lg" aria-hidden="true"></i> <strong>Do</strong>, 8.8:1</figcaption></figure>
+<figure><div class="kb-sample" style="--swatch: var(--brand-slate-50); --ink: var(--brand-sand)"><div><span class="text-nowrap">sand</span> on <span class="text-nowrap">slate-50</span></div></div><figcaption><i class="bi bi-x-lg" aria-hidden="true"></i> <strong>Avoid</strong>, 1.6:1</figcaption></figure>
+</div>
+```
+
+White text on secondary buttons and badges reaches only 3.4:1 in light mode and 3.2:1 in dark mode. Choose primary or tertiary when the label has to be easy to read.
+
+## Using the colors
+
+Every color on this page is available by name, in CSS as a variable and in Quarto as a shortcode.
+
+```css
+.highlight {
+  border-left: 4px solid var(--brand-teal);
+}
+```
+
+```markdown
+Our teal is {{{< brand color teal >}}}.
+```
+
+For a color that follows the light or dark mode, use the variable of a role: `--bs-primary`, `--bs-secondary`, `--bs-success`, `--bs-info`, `--bs-warning` or `--bs-danger`.

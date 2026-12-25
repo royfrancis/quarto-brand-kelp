@@ -11,6 +11,9 @@ website:
       - href: index.qmd
         text: Home
         aria-label: Home
+      - href: branding.qmd
+        text: Branding
+        aria-label: Branding
       - href: report/index.qmd
         text: Report
         aria-label: Report
