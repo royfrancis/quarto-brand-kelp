@@ -2,6 +2,8 @@
 
 A Quarto extension to add shared colors, fonts and light and dark mode to Quarto projects
 
+![](preview.webp)
+
 ## Features
 
 - Teal and slate colors with amber highlights
