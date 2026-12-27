@@ -2,7 +2,7 @@ docs
 report
 slides
 data
-img
+assets
 tests
 _quarto.yml
 _*.*
