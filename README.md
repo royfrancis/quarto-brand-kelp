@@ -1,4 +1,6 @@
-# quarto-brand-kelp [![deploy](https://github.com/royfrancis/quarto-brand-kelp/actions/workflows/main.yml/badge.svg)](https://github.com/royfrancis/quarto-brand-kelp/actions/workflows/main.yml)
+# quarto-brand-kelp <img src="_extensions/kelp/assets/favicon.png" alt="Kelp" height="40" align="right">
+
+[![deploy](https://github.com/royfrancis/quarto-brand-kelp/actions/workflows/main.yml/badge.svg)](https://github.com/royfrancis/quarto-brand-kelp/actions/workflows/main.yml)
 
 A Quarto extension to add shared colors, fonts and light and dark mode to Quarto projects
 
@@ -8,6 +10,7 @@ A Quarto extension to add shared colors, fonts and light and dark mode to Quarto
 
 - Teal and slate colors with amber highlights
 - Matching fonts for text, headings and code
+- Favicon for websites
 - Light and dark mode
 - Styles for HTML documents, websites and RevealJS presentations
 - Shortcodes for the current year, date and time
@@ -31,6 +34,8 @@ To turn the brand off for a single page, add this to the page:
 brand: false
 ```
 
+The favicon of the brand is added to websites. Quarto also shows it in the navbar, as the small logo of the brand. On a website with only a sidebar, it takes the place of the title there. To leave it out, add `logo: false` under the existing `navbar` or `sidebar` in `_quarto.yml`. Typst PDFs show the icon on the page unless the document sets `brand: false`. To use another favicon, set `favicon` under `website`.
+
 To update the extension to the latest version, run:
 
 ```bash
@@ -46,6 +51,23 @@ For examples, see the [documentation](https://royfrancis.github.io/quarto-brand-
 | `{{< current_year >}}` | Year, such as 2026 |
 | `{{< current_date >}}` | Date as DD-MM-YYYY |
 | `{{< current_time >}}` | Time as HH:MM:SS |
+
+## Size limit on Linux
+
+Quarto passes the brand and the settings of a page to Pandoc in one environment variable, which [Linux limits](https://man7.org/linux/man-pages/man2/execve.2.html) to 128 KB. The brand uses most of it. A page that goes over the limit renders on macOS but fails on Linux, including GitHub Actions, with this error:
+
+```
+Failed to spawn 'pandoc': Argument list too long (os error 7)
+```
+
+To avoid it, keep long CSS or scripts in a file instead of writing them in the page settings:
+
+```yaml
+format:
+  html:
+    include-in-header:
+      file: header.html
+```
 
 ## Acknowledgements
 

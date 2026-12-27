@@ -63,8 +63,8 @@ format:
         .kb-body p { margin-bottom: 0.9rem; }
         .kb-body .kb-name { margin-bottom: 0.4rem; color: var(--head); font-size: 1.15rem; }
         .kb-body u { color: var(--link); font-weight: 500; }
-        .kb-body code, .kb-body code:not(.sourceCode) { padding: 0.15em 0.35em; color: var(--code); background: var(--code-bg); border-radius: 0.25rem; }
-        .kb-body .kb-block { padding: 0.75rem 1rem; color: var(--fg); font-family: var(--bs-font-monospace); font-size: 0.875rem; background: var(--block); border: 1px solid var(--bs-border-color); border-radius: 0.25rem; }
+        .kb-body code, .kb-body code:not(.sourceCode) { padding: 0.15em 0.35em; color: var(--code); background: var(--code-bg); border-radius: 6px; }
+        .kb-body .kb-block { padding: 0.75rem 1rem; color: var(--fg); font-family: var(--bs-font-monospace); font-size: 0.875rem; background: var(--block); border: 1px solid var(--bs-border-color); border-radius: 6px; }
         .kb-body dl { display: grid; grid-template-columns: auto 1fr; gap: 0.2rem 1rem; margin: 1.25rem 0 0; font-size: 0.8rem; }
         .kb-body dt { font-weight: 600; }
         .kb-body dd { margin: 0; }
@@ -310,16 +310,16 @@ Three families, one job each. All are free from Google Fonts.
 
 ### Type scale
 
-Headings follow a minor third scale, where each level is 1.2 times the next. Level 6 is the size of body text, 17px on web pages. Pixel values are rounded.
+Headings follow a minor third scale, where each level is 1.2 times the next. Level 5 is the size of body text, 17px on web pages, and level 6 is one step smaller. Pixel values are rounded.
 
 ```{=html}
 <div class="kb-scale">
-<div><span class="kb-hex">h1, 2.488rem, 42px</span><span style="font-size: 2.488rem">Kelp forest</span></div>
-<div><span class="kb-hex">h2, 2.074rem, 35px</span><span style="font-size: 2.074rem">Section heading</span></div>
-<div><span class="kb-hex">h3, 1.728rem, 29px</span><span style="font-size: 1.728rem">Subsection heading</span></div>
-<div><span class="kb-hex">h4, 1.44rem, 24px</span><span style="font-size: 1.44rem">Minor heading</span></div>
-<div><span class="kb-hex">h5, 1.2rem, 20px</span><span style="font-size: 1.2rem">Small heading</span></div>
-<div><span class="kb-hex">h6, 1rem, 17px</span><span style="font-size: 1rem">Smallest heading</span></div>
+<div><span class="kb-hex">h1, 2.074rem, 35px</span><span style="font-size: 2.074rem">Kelp forest</span></div>
+<div><span class="kb-hex">h2, 1.728rem, 29px</span><span style="font-size: 1.728rem">Section heading</span></div>
+<div><span class="kb-hex">h3, 1.44rem, 24px</span><span style="font-size: 1.44rem">Subsection heading</span></div>
+<div><span class="kb-hex">h4, 1.2rem, 20px</span><span style="font-size: 1.2rem">Minor heading</span></div>
+<div><span class="kb-hex">h5, 1rem, 17px</span><span style="font-size: 1rem">Small heading</span></div>
+<div><span class="kb-hex">h6, 0.833rem, 14px</span><span style="font-size: 0.833rem">Smallest heading</span></div>
 </div>
 ```
 
@@ -356,6 +356,16 @@ The leaves are the visual signature. They grow from the bottom right corner of t
 - Light mode uses teal with sand accents. Dark mode uses olive with teal-light accents.
 - Keep the leaves in the corner and clear of the title.
 - On small screens, the web banner drops the leaves and keeps the color.
+
+## Favicon
+
+Four leaves from the motif on a teal square, with one leaf in sand.
+
+![](_extensions/kelp/assets/favicon.png){width=64 fig-alt="Kelp favicon, four leaves on a teal square"}
+
+- It shows in the browser tab of every page of a website, presentations included.
+- It is also the small logo of the brand, which Quarto shows in the navbar and on Typst PDFs.
+- A website with its own favicon keeps it.
 
 ## Components
 
