@@ -1,3 +1,5 @@
+# Quarto hands this file to Pandoc several times over in one environment variable, which Linux limits to 128 KB.
+# Keep it small, and place images in assets instead
 meta:
   name:
     short: Kelp
@@ -8,6 +10,14 @@ meta:
   description: >
     A modern, high-contrast Quarto brand theme built around deep teal,
     cool slate neutrals, warm amber highlights, and geometric typography.
+
+logo:
+  images:
+    favicon:
+      path: assets/favicon.png
+      alt: Kelp
+  # Quarto takes the website favicon from the small logo
+  small: favicon
 
 color:
   palette:
@@ -130,12 +140,13 @@ defaults:
     # Set here because the website defaults would otherwise win. The border is translucent to suit both modes
     functions: |
       $border-color: rgba(#64748b, 0.3);
-      $h1-font-size: 2.488rem;
-      $h2-font-size: 2.074rem;
-      $h3-font-size: 1.728rem;
-      $h4-font-size: 1.44rem;
-      $h5-font-size: 1.2rem;
-      $h6-font-size: 1rem;
+      $border-radius: 6px;
+      $h1-font-size: 2.074rem;
+      $h2-font-size: 1.728rem;
+      $h3-font-size: 1.44rem;
+      $h4-font-size: 1.2rem;
+      $h5-font-size: 1rem;
+      $h6-font-size: 0.833rem;
     defaults:
       # Web-only sizes, kept here so that slides keep their own scale
       font-size-base: "1rem"
@@ -156,6 +167,13 @@ defaults:
       callout-color-important: "$danger"
       callout-color-caution: "$brand-amber"
       callout-color-warning: "$brand-sand"
+      accordion-button-active-bg: "mix($body-bg, $primary, 85%)"
+      accordion-button-active-color: "$body-color"
+      accordion-icon-active-color: "$body-color"
+      list-group-action-color: "$body-color"
+      mermaid-edge-color: "$primary"
+      mermaid-node-fg-color: "$body-color"
+      mermaid-label-fg-color: "$body-color"
     rules: |
       /* One colour with a darkening fade across navbar and title block, low specificity keeps title-block-banner settings working. Dark mode is compiled separately, so it is detected from the background */
       $banner: $brand-teal;
@@ -208,6 +226,12 @@ defaults:
         /* Long titles wrap before the leaves on pages without a right margin and in wide layouts */
         .quarto-title-banner .quarto-title:is(.fullcontent *, :not(.column-body)) { padding-right: 15rem; }
       }
+
+      .navbar .nav-link.active { font-weight: 600; }
+
+      /* Small logo in the sidebar of a website without a navbar */
+      .sidebar-logo[src*="kelp/assets/favicon"] { width: 3rem; }
+      .nav-fixed #quarto-sidebar .sidebar-logo-link:has([src*="kelp/assets/favicon"]) { display: none; }
 
       /* Light and dark switch as a moon or sun in a round button, drawn as a mask so that it follows the text colour. Important overrides the default switch images */
       $toggle-icon: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
@@ -303,7 +327,8 @@ defaults:
         "secondary": (mix($brand-white, $banner, 25%), $brand-white),
         "tertiary": (mix($brand-white, $banner, 75%), $brand-slate-900)
       );
-      @each $name, $color in ("primary": $primary, "secondary": $secondary, "tertiary": $tertiary, "success": $success, "info": $info, "warning": $warning, "danger": $danger) {
+      $colors: ("primary": $primary, "secondary": $secondary, "tertiary": $tertiary, "success": $success, "info": $info, "warning": $warning, "danger": $danger);
+      @each $name, $color in $colors {
         $tone: map-get($tones, $name);
         $fill: if($tone, nth($tone, 1), $color);
         $ink: if($tone, nth($tone, 2), color-contrast($color));
@@ -320,7 +345,47 @@ defaults:
           border-color: mix($body-bg, $color, 65%);
         }
       }
+      /* Outline buttons that would be too faint */
+      main .btn-outline-dark { @include button-outline-variant($body-color, $body-bg); }
       .btn a, .badge a { color: inherit !important; text-decoration: none; }
+      @each $name, $color in map-merge($colors, ("light": $gray-500, "dark": $body-color)) {
+        .list-group-item-#{$name}:not(.active) {
+          --bs-list-group-color: #{$body-color};
+          --bs-list-group-bg: #{mix($body-bg, $color, 88%)};
+          --bs-list-group-border-color: #{$border-color};
+          --bs-list-group-action-hover-bg: #{mix($body-bg, $color, 78%)};
+        }
+      }
+
+      /* Quarto ignores code-overflow in a brand */
+      main pre > code, main pre > code.sourceCode { white-space: pre-wrap; overflow-wrap: anywhere; }
+      pre.numberSource code > span {
+        margin-right: -4em;
+        padding-left: 4em;
+        text-indent: -4em;
+        > a:first-child::before { text-indent: 0; }
+      }
+
+      /* Filename bar in one piece with the code below it */
+      main .code-with-filename .code-with-filename-file[class] {
+        background-color: mix($body-bg, $primary, 85%);
+        border: 0;
+        pre { padding: 0.15em 0; background-color: transparent; }
+      }
+
+      .progress { --bs-progress-bg: #{rgba($brand-slate-500, 0.2)}; }
+      .card { --bs-card-cap-bg: #{rgba($brand-slate-500, 0.08)}; }
+
+      /* Mermaid sets its own gray behind arrow labels */
+      .labelBkg, .edgeLabel p { background-color: $body-bg !important; }
+
+      /* Graphviz diagrams in the text color without a background, except for shapes with their own fill */
+      svg > .graph {
+        > polygon[fill="white"] { fill: none; }
+        [stroke="black"] { stroke: $body-color; }
+        .edge [fill="black"], text:not([fill]) { fill: $body-color; }
+        :is(.node, .cluster):has(> [fill]:not([fill="none"], text)) text:not([fill]) { fill: $brand-slate-900; }
+      }
 
       /* Inline backgrounds are picked against light mode text */
       main [style*="background-color"] { color: $brand-slate-900; }
@@ -354,12 +419,13 @@ defaults:
     format:
       html:
         title-block-banner: true
-        code-overflow: wrap
         fig-align: left
         highlight-style:
           light: arrow
           dark: nord
       revealjs:
+        # Quarto would otherwise use the small logo here
+        logo: false
         width: 1280
         height: 720
         fontsize: 26px
@@ -367,3 +433,5 @@ defaults:
           data-background-color: "#0f766e"
         revealjs-plugins:
           - kelp
+      dashboard:
+        logo: false
