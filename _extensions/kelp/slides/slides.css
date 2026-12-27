@@ -7,12 +7,12 @@
 }
 
 .reveal .slides {
-  h1 { font-size: 2.488em; }
-  h2 { font-size: 2.074em; }
-  h3 { font-size: 1.728em; }
-  h4 { font-size: 1.44em; }
-  h5 { font-size: 1.2em; }
-  h6 { font-size: 1em; }
+  h1 { font-size: 2.074em; }
+  h2 { font-size: 1.728em; }
+  h3 { font-size: 1.44em; }
+  h4 { font-size: 1.2em; }
+  h5 { font-size: 1em; }
+  h6 { font-size: 0.833em; }
   .largest { font-size: 1.728em; }
   .larger { font-size: 1.44em; }
   .large { font-size: 1.2em; }
@@ -22,8 +22,13 @@
   span:is(.left, .center, .right) { display: block; }
   :is(span, div).center { text-align: center; }
   .right { text-align: right; }
+  /* Vertical alignment. Directly on a slide or in a column, the box fills the space that the rest of the slide leaves. Nested deeper, it has a minimum height. */
   div:is(.v-top, .v-center, .v-bottom) { display: flex; flex-direction: column; min-height: 420px; }
-  h2:empty ~ div:is(.v-top, .v-center, .v-bottom) { min-height: 640px; }
+  section[style*="display: block"]:has(> div:is(.v-top, .v-center, .v-bottom), > .columns > .column > div:is(.v-top, .v-center, .v-bottom)) { display: flex !important; flex-direction: column; box-sizing: border-box; height: var(--slide-height, 720px); }
+  section:has(> div:is(.v-top, .v-center, .v-bottom), > .columns > .column > div:is(.v-top, .v-center, .v-bottom)) > * { flex-shrink: 0; }
+  section > .columns:has(> .column > div:is(.v-top, .v-center, .v-bottom)) { display: flex; flex: 1 0 auto; }
+  section > .columns > .column:has(> div:is(.v-top, .v-center, .v-bottom)) { display: flex; flex-direction: column; }
+  section > div:is(.v-top, .v-center, .v-bottom), section > .columns > .column > div:is(.v-top, .v-center, .v-bottom) { flex: 1 0 auto; min-height: 0; }
   .v-center { justify-content: center; }
   .v-bottom { justify-content: flex-end; }
   pre { width: auto; font-size: 0.62em; }
