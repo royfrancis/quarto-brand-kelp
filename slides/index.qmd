@@ -11,8 +11,6 @@ format: revealjs
 This is a [Quarto](https://quarto.org/) [Reveal.js](https://revealjs.com) presentation. This demo showcases general authoring and presentation capabilities. Reveal.js in Quarto is documented [here](https://quarto.org/docs/presentations/revealjs/).
 :::
 
-Press {{< kbd q >}} to enable the pointer and press {{< kbd q >}} again to hide it.
-
 ## Getting started
 
 Add YAML front matter to the top of a `.qmd` file.
@@ -245,6 +243,7 @@ This is subscript `H~2~O` H~2~O and superscript `2^10^` 2^10^
 :::
 ::: {.column width="40%" .fragment}
 
+::: {.small}
 ```markdown
 [Largest text]{.largest}
 [Larger text]{.larger}
@@ -254,6 +253,7 @@ Normal text
 [Smaller text]{.smaller}
 [Smallest text]{.smallest}
 ```
+:::
 
 [Largest text]{.largest}\
 [Larger text]{.larger}\
@@ -449,6 +449,7 @@ Variants of callout
 :::: {.columns}
 ::: {.column width="50%"}
 
+::: {.small}
 ```         
 ::: {.callout-note icon=false}
 Icon is disabled
@@ -472,6 +473,7 @@ Simple appearance and a custom title
 Minimal appearance and a custom title
 :::
 ```
+:::
 
 :::
 
@@ -855,8 +857,6 @@ title-slide-attributes:
 [Thank you!]{.largest}
 
 [Questions?]{.larger}
-
-[{{< current_year >}} • [Kelp](https://github.com/royfrancis/quarto-brand-kelp)]{.smaller}
 
 :::
 

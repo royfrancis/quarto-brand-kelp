@@ -1,6 +1,14 @@
 ---
 title: "Quarto"
-author: "Roy Francis"
+subtitle: "Features and components in the style of the brand"
+author:
+  - name: "Roy Francis"
+    affiliation: "NBIS"
+  - name: "Second Author"
+    affiliation: "Example University"
+categories: [quarto, brand, html]
+abstract: "The abstract sits below the title block. It gives a short summary of the document before the text starts."
+bibliography: references.bib
 description: "This document showcases some of Quarto's built-in capabilities and demonstrates the brand, styles, and usage."
 format: html
 toc: true
@@ -11,6 +19,23 @@ date-format: "DD-MMM-YYYY"
 ---
 
 This is a [Quarto](https://quarto.org/) document.
+
+## Title block
+
+The title block at the top of this page is defined in the YAML header of the document.
+
+```yaml
+title: "Quarto"
+subtitle: "Features and components in the style of the brand"
+author:
+  - name: "Roy Francis"
+    affiliation: "NBIS"
+  - name: "Second Author"
+    affiliation: "Example University"
+categories: [quarto, brand, html]
+abstract: "The abstract sits below the title block."
+date: last-modified
+```
 
 ## Text formatting
 
@@ -26,7 +51,7 @@ This is a [Quarto](https://quarto.org/) document.
 
 ### Character sizes
 
-Custom text sizes are provided by this template.
+Custom text sizes are provided by this brand.
 
 |Markdown|Rendered|
 |---|---|
@@ -49,6 +74,7 @@ Custom text sizes are provided by this template.
 |`x^2^`|x^2^|
 |`--`|--|
 |`---`|---|
+|`[Highlighted text]{.mark}`|[Highlighted text]{.mark}|
 |`[link](https://example.com/)`|[link](https://example.com/)|
 |`{{{< kbd Shift-Ctrl-P >}}}`|{{< kbd Shift-Ctrl-P >}}|
 
@@ -119,6 +145,31 @@ Button sizes
 `[button]{.btn}`  [button]{.btn}  
 `[button]{.btn .btn-lg}`  [button]{.btn .btn-lg}  
 
+Button colors
+
+`[button]{.btn .btn-success}`  [button]{.btn .btn-success}  
+`[button]{.btn .btn-danger}`  [button]{.btn .btn-danger}  
+`[button]{.btn .btn-warning}`  [button]{.btn .btn-warning}  
+`[button]{.btn .btn-info}`  [button]{.btn .btn-info}  
+`[button]{.btn .btn-light}`  [button]{.btn .btn-light}  
+`[button]{.btn .btn-dark}`  [button]{.btn .btn-dark}  
+`[button]{.btn .btn-link}`  [button]{.btn .btn-link}  
+
+Outline buttons
+
+`[button]{.btn .btn-outline-primary}`  [button]{.btn .btn-outline-primary}  
+`[button]{.btn .btn-outline-secondary}`  [button]{.btn .btn-outline-secondary}  
+`[button]{.btn .btn-outline-success}`  [button]{.btn .btn-outline-success}  
+`[button]{.btn .btn-outline-danger}`  [button]{.btn .btn-outline-danger}  
+`[button]{.btn .btn-outline-warning}`  [button]{.btn .btn-outline-warning}  
+`[button]{.btn .btn-outline-info}`  [button]{.btn .btn-outline-info}  
+`[button]{.btn .btn-outline-dark}`  [button]{.btn .btn-outline-dark}  
+
+Disabled buttons
+
+`[button]{.btn .btn-primary .disabled}`  [button]{.btn .btn-primary .disabled}  
+`[button]{.btn .btn-outline-primary .disabled}`  [button]{.btn .btn-outline-primary .disabled}  
+
 Links inside buttons
 
 `[[link](https://example.com/)]{.btn}`  [[link](https://example.com/)]{.btn}  
@@ -134,6 +185,15 @@ Here is how badges are defined:
 `[badge]{.badge .badge-primary}`  [badge]{.badge .badge-primary}  
 `[badge]{.badge .badge-secondary}`  [badge]{.badge .badge-secondary}  
 `[badge]{.badge .badge-tertiary}`  [badge]{.badge .badge-tertiary}  
+
+Badge colors
+
+`[badge]{.badge .badge-success}`  [badge]{.badge .badge-success}  
+`[badge]{.badge .badge-danger}`  [badge]{.badge .badge-danger}  
+`[badge]{.badge .badge-warning}`  [badge]{.badge .badge-warning}  
+`[badge]{.badge .badge-info}`  [badge]{.badge .badge-info}  
+`[badge]{.badge .bg-light .text-dark}`  [badge]{.badge .bg-light .text-dark}  
+`[badge]{.badge .bg-dark}`  [badge]{.badge .bg-dark}  
 
 Links inside badges.
 
@@ -225,6 +285,77 @@ fetchUsers("https://example.com/api/users")
   .catch(console.error);
 ```
 
+### Filename and line numbers
+
+````
+```{.python filename="hello.py" code-line-numbers="true"}
+def hello(name):
+    greeting = f"Hello {name}"
+    print(greeting)
+
+hello("world")
+```
+````
+
+```{.python filename="hello.py" code-line-numbers="true"}
+def hello(name):
+    greeting = f"Hello {name}"
+    print(greeting)
+
+hello("world")
+```
+
+### Annotations
+
+Number the lines in comments and explain them in an ordered list right after the code.
+
+````markdown
+```r
+library(dplyr)
+mtcars |>
+  filter(hp > 100) |>           # <1>
+  summarise(mpg = mean(mpg))    # <2>
+```
+1. Keep cars with more than 100 horsepower.
+2. Calculate the mean mileage.
+````
+
+```r
+library(dplyr)
+mtcars |>
+  filter(hp > 100) |>           # <1>
+  summarise(mpg = mean(mpg))    # <2>
+```
+1. Keep cars with more than 100 horsepower.
+2. Calculate the mean mileage.
+
+### Code folding and output
+
+Code that runs in the document can be folded, with its output shown below. The code and output here are static, so that the page needs neither R nor Python.
+
+````
+```{{python}}
+#| code-fold: true
+#| code-summary: "Show the code"
+print(sum(range(10)))
+```
+````
+
+::: {.cell}
+
+```{.python .cell-code code-fold="true" code-summary="Show the code"}
+print(sum(range(10)))
+```
+
+::: {.cell-output .cell-output-stdout}
+
+```
+45
+```
+
+:::
+:::
+
 ## Lists
 
 ### Unordered
@@ -310,7 +441,57 @@ Ordered lists are created using numbers.
 :::
 :::
 
+### Task list
+
+::: {.grid}
+::: {.g-col-6}
+
+```
+- [x] Finished task
+- [ ] Open task
+- [ ] Another open task
+```
+
+:::
+::: {.g-col-6}
+
+- [x] Finished task
+- [ ] Open task
+- [ ] Another open task
+
+:::
+:::
+
+### Definition list
+
+::: {.grid}
+::: {.g-col-6}
+
+```
+Term
+:   Definition of the term.
+
+Another term
+:   First definition.
+:   Second definition.
+```
+
+:::
+::: {.g-col-6}
+
+Term
+:   Definition of the term.
+
+Another term
+:   First definition.
+:   Second definition.
+
+:::
+:::
+
 ## Bootstrap
+
+### Text utilities
 
 [Bootstrap](https://getbootstrap.com/docs/5.0/utilities/text/) provides many built-in utility classes. Here are some examples:
 
@@ -326,6 +507,154 @@ Ordered lists are created using numbers.
 `[lOwerCase]{.text-muted}`  [lOwerCase]{.text-muted}  
 `[lOwerCase]{.text-decoration-underline}`  [lOwerCase]{.text-decoration-underline}  
 `[lOwerCase]{.text-decoration-line-through}`  [lOwerCase]{.text-decoration-line-through}  
+
+### Cards
+
+```
+::: {.grid}
+::: {.g-col-12 .g-col-md-6}
+::: {.card}
+::: {.card-header}
+Card header
+:::
+::: {.card-body}
+[Card title]{.card-title .h5}
+
+Cards group related content in a box.
+
+[Primary]{.btn .btn-primary}
+:::
+:::
+:::
+::: {.g-col-12 .g-col-md-6}
+::: {.card}
+::: {.card-body}
+[Card title]{.card-title .h5}
+
+A card with only a body and a footer.
+:::
+::: {.card-footer}
+Card footer
+:::
+:::
+:::
+:::
+```
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-6}
+::: {.card}
+::: {.card-header}
+Card header
+:::
+::: {.card-body}
+[Card title]{.card-title .h5}
+
+Cards group related content in a box.
+
+[Primary]{.btn .btn-primary}
+:::
+:::
+:::
+::: {.g-col-12 .g-col-md-6}
+::: {.card}
+::: {.card-body}
+[Card title]{.card-title .h5}
+
+A card with only a body and a footer.
+:::
+::: {.card-footer}
+Card footer
+:::
+:::
+:::
+:::
+
+### Accordion
+
+```html
+<div class="accordion" id="accordion-example">
+  <div class="accordion-item">
+    <div class="accordion-header">
+      <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#accordion-one" aria-expanded="true" aria-controls="accordion-one">First item</button>
+    </div>
+    <div id="accordion-one" class="accordion-collapse collapse show" data-bs-parent="#accordion-example">
+      <div class="accordion-body">This item is open when the page loads.</div>
+    </div>
+  </div>
+  <div class="accordion-item">
+    <div class="accordion-header">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#accordion-two" aria-expanded="false" aria-controls="accordion-two">Second item</button>
+    </div>
+    <div id="accordion-two" class="accordion-collapse collapse" data-bs-parent="#accordion-example">
+      <div class="accordion-body">Opening this item closes the first one.</div>
+    </div>
+  </div>
+</div>
+```
+
+```{=html}
+<div class="accordion" id="accordion-example">
+  <div class="accordion-item">
+    <div class="accordion-header">
+      <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#accordion-one" aria-expanded="true" aria-controls="accordion-one">First item</button>
+    </div>
+    <div id="accordion-one" class="accordion-collapse collapse show" data-bs-parent="#accordion-example">
+      <div class="accordion-body">This item is open when the page loads.</div>
+    </div>
+  </div>
+  <div class="accordion-item">
+    <div class="accordion-header">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#accordion-two" aria-expanded="false" aria-controls="accordion-two">Second item</button>
+    </div>
+    <div id="accordion-two" class="accordion-collapse collapse" data-bs-parent="#accordion-example">
+      <div class="accordion-body">Opening this item closes the first one.</div>
+    </div>
+  </div>
+</div>
+```
+
+### List group
+
+```html
+<ul class="list-group">
+  <li class="list-group-item active" aria-current="true">Active item</li>
+  <li class="list-group-item">Regular item</li>
+  <li class="list-group-item disabled" aria-disabled="true">Disabled item</li>
+  <li class="list-group-item list-group-item-success">Success item</li>
+  <li class="list-group-item list-group-item-warning">Warning item</li>
+</ul>
+```
+
+```{=html}
+<ul class="list-group">
+  <li class="list-group-item active" aria-current="true">Active item</li>
+  <li class="list-group-item">Regular item</li>
+  <li class="list-group-item disabled" aria-disabled="true">Disabled item</li>
+  <li class="list-group-item list-group-item-success">Success item</li>
+  <li class="list-group-item list-group-item-warning">Warning item</li>
+</ul>
+```
+
+### Progress bar
+
+```html
+<div class="progress mb-2" role="progressbar" aria-label="Progress" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100">
+  <div class="progress-bar" style="width: 60%">60%</div>
+</div>
+<div class="progress" role="progressbar" aria-label="Striped progress" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100">
+  <div class="progress-bar progress-bar-striped bg-success" style="width: 40%">40%</div>
+</div>
+```
+
+```{=html}
+<div class="progress mb-2" role="progressbar" aria-label="Progress" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100">
+  <div class="progress-bar" style="width: 60%">60%</div>
+</div>
+<div class="progress" role="progressbar" aria-label="Striped progress" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100">
+  <div class="progress-bar progress-bar-striped bg-success" style="width: 40%">40%</div>
+</div>
+```
 
 ## Images
 
@@ -505,6 +834,64 @@ $$\begin{aligned} \mu &= \mathbb{E}[X], \quad k > 0,\\ P(|X-\mu| > k) &= P(|X-\m
 :::
 :::
 
+### Numbered equation
+
+```
+$$
+\bar{x} = \frac{1}{n} \sum_{i=1}^{n} x_i
+$$ {#eq-mean}
+
+The mean is defined in @eq-mean.
+```
+
+$$
+\bar{x} = \frac{1}{n} \sum_{i=1}^{n} x_i
+$$ {#eq-mean}
+
+The mean is defined in @eq-mean.
+
+## Theorems
+
+```
+::: {#def-even}
+## Even number
+An integer $n$ is even if $n = 2k$ for some integer $k$.
+:::
+
+::: {#thm-even}
+## Sum of even numbers
+The sum of two even numbers is even.
+:::
+
+::: {.proof}
+By @def-even, the numbers are $2a$ and $2b$. Their sum is $2(a + b)$, which is even.
+:::
+
+::: {#exm-even}
+## Even sum
+By @thm-even, $4 + 6 = 10$ is even.
+:::
+```
+
+::: {#def-even}
+## Even number
+An integer $n$ is even if $n = 2k$ for some integer $k$.
+:::
+
+::: {#thm-even}
+## Sum of even numbers
+The sum of two even numbers is even.
+:::
+
+::: {.proof}
+By @def-even, the numbers are $2a$ and $2b$. Their sum is $2(a + b)$, which is even.
+:::
+
+::: {#exm-even}
+## Even sum
+By @thm-even, $4 + 6 = 10$ is even.
+:::
+
 ## Tables
 
 
@@ -564,6 +951,64 @@ Table captions and numbering can be added as follows:
 
 Tables can also be generated through code, which is not covered here.
 
+### Table styles
+
+Add classes to the caption to change the style of a table. They can be combined.
+
+```
+| Name  | Group | Value |
+|-------|-------|------:|
+| Alpha | A     |    12 |
+| Beta  | A     |    27 |
+| Gamma | B     |     8 |
+
+: Striped rows that react to the pointer {.striped .hover}
+```
+
+| Name  | Group | Value |
+|-------|-------|------:|
+| Alpha | A     |    12 |
+| Beta  | A     |    27 |
+| Gamma | B     |     8 |
+
+: Striped rows that react to the pointer {.striped .hover}
+
+```
+| Name  | Group | Value |
+|-------|-------|------:|
+| Alpha | A     |    12 |
+| Beta  | A     |    27 |
+| Gamma | B     |     8 |
+
+: Borders and compact rows {.bordered .sm}
+```
+
+| Name  | Group | Value |
+|-------|-------|------:|
+| Alpha | A     |    12 |
+| Beta  | A     |    27 |
+| Gamma | B     |     8 |
+
+: Borders and compact rows {.bordered .sm}
+
+### Column widths
+
+```
+| Name  | Description |
+|-------|-------------|
+| Alpha | A longer text that needs more space than the name |
+| Beta  | Another longer text |
+
+: Relative column widths {tbl-colwidths="[25,75]"}
+```
+
+| Name  | Description |
+|-------|-------------|
+| Alpha | A longer text that needs more space than the name |
+| Beta  | Another longer text |
+
+: Relative column widths {tbl-colwidths="[25,75]"}
+
 ### Margin table
 
 A table placed in the margin.
@@ -592,9 +1037,71 @@ A table placed in the margin.
 
 See the [tables documentation](https://quarto.org/docs/authoring/tables.html) for more information.
 
-### Cross-referencing
+### Cross-referencing {#sec-crossref}
 
 Figures and tables can be numbered by adding an identifier beginning with `fig-` or `tbl-`, such as `{#tbl-mylabel}`. Reference it with `@tbl-mylabel`, which renders as @tbl-mylabel.
+
+Sections use an identifier beginning with `sec-`, such as `{#sec-crossref}`. `@sec-crossref` renders as @sec-crossref. Set `number-sections: true` in the YAML header to show the numbers in the headings too.
+
+## Citations
+
+Citations refer to entries in a BibTeX file, set with `bibliography` in the YAML header. The reference list is added at the end of the page.
+
+|Markdown|Rendered|
+|---|---|
+|`[@knuth1984]`|[@knuth1984]|
+|`@wilkinson2016`|@wilkinson2016|
+|`[@knuth1984; @wilkinson2016]`|[@knuth1984; @wilkinson2016]|
+
+More information is available [here](https://quarto.org/docs/authoring/citations.html).
+
+## Diagrams
+
+### Mermaid
+
+````
+```{{mermaid}}
+flowchart LR
+  A[Raw data] --> B(Quality control)
+  B --> C{Good?}
+  C -->|Yes| D[Analysis]
+  C -->|No| A
+```
+````
+
+```{mermaid}
+flowchart LR
+  A[Raw data] --> B(Quality control)
+  B --> C{Good?}
+  C -->|Yes| D[Analysis]
+  C -->|No| A
+```
+
+### Graphviz
+
+````
+```{{dot}}
+//| fig-height: 2
+digraph G {
+  rankdir=LR
+  node [shape=box]
+  Reads -> Alignment -> Counts
+  Reference -> Alignment
+}
+```
+````
+
+```{dot}
+//| fig-height: 2
+digraph G {
+  rankdir=LR
+  node [shape=box]
+  Reads -> Alignment -> Counts
+  Reference -> Alignment
+}
+```
+
+Diagrams are described [here](https://quarto.org/docs/authoring/diagrams.html).
 
 ## Icons
 
