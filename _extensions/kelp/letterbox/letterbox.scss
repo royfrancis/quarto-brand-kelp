@@ -1,0 +1,416 @@
+/*-- scss:defaults --*/
+
+$border-leftright-width: 80px;
+$border-updown-width: 40px;
+
+/*-- scss:rules --*/
+
+$slide-width: calc(var(--slide-width) + #{$border-leftright-width} * 2);
+
+// How far backgrounds extend outside the slide content: the border on screen, the
+// margin of the page in print (set in theme.html)
+:root {
+  --letterbox-border-x: #{$border-leftright-width};
+  --letterbox-border-y: #{$border-updown-width};
+  --letterbox-bleed-x: #{$border-leftright-width};
+  --letterbox-bleed-y: #{$border-updown-width};
+}
+
+// No bleed while Reveal measures the slides, or they can take an extra page
+html.reveal-print {
+  --letterbox-bleed-x: 0px;
+  --letterbox-bleed-y: 0px;
+}
+
+$full-width: calc(var(--slide-width) + var(--letterbox-bleed-x) * 2);
+$full-height: calc(var(--slide-height) + var(--letterbox-bleed-y) * 2);
+$half-width: calc(var(--slide-width) / 2 + var(--letterbox-bleed-x));
+
+@mixin full-screen($width: $full-width, $height: $full-height) {
+  position: absolute;
+  top: calc(-1 * var(--letterbox-bleed-y));
+  right: calc(-1 * var(--letterbox-bleed-x));
+  height: $height !important;
+  width: $width !important;
+  max-height: $height !important;
+  max-width: $width !important;
+  margin: 0 !important;
+}
+
+// Print: a slide that takes several pages is as high as its pages
+@mixin background {
+  @include full-screen($height: var(--letterbox-page-full-height, $full-height));
+  z-index: -2;
+}
+
+.quarto-light {
+  background-color: #D8D8D3;
+}
+
+.quarto-dark {
+  background-color: #D8D8D3;
+}
+
+html.print-pdf .quarto-light {
+  background-color: $body-bg;
+}
+
+html.print-pdf .quarto-dark {
+  background-color: $body-bg;
+}
+
+.slides {
+  background-color: $body-bg;
+  border-style: solid;
+  border-color: $body-bg;
+  box-shadow: #222222 0px 0px 30px 0px;
+
+  border-left-width: $border-leftright-width;
+  border-right-width: $border-leftright-width;
+  border-top-width: $border-updown-width;
+  border-bottom-width: $border-updown-width;
+}
+
+// The size is fixed, so the image is cropped to fill it instead of stretched. Images
+// are above the slide background.
+.image-left {
+  @include full-screen($width: $half-width);
+  left: calc(-1 * var(--letterbox-bleed-x));
+  object-fit: cover;
+  z-index: -1;
+}
+
+.image-right {
+  @include full-screen($width: $half-width);
+  object-fit: cover;
+  z-index: -1;
+}
+
+.background-color-div {
+  @include background;
+}
+
+// Same defaults as Reveal
+.background-image-div {
+  @include background;
+  background-position: 50% 50%;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.background-video-div {
+  @include background;
+  object-fit: cover;
+}
+
+.background-gradient-div {
+  @include background;
+}
+
+// Like Reveal, the web page only takes clicks and scrolling with background-interactive
+.background-iframe-div {
+  @include background;
+  // Reveal puts iframes above the text
+  z-index: -2 !important;
+  pointer-events: none;
+}
+
+section[data-background-interactive] > .background-iframe-div {
+  pointer-events: auto;
+}
+
+// Reveal centers a slide by its scroll height, which includes the background. Slides
+// with a background or a half image (.letterbox-filled, see theme.html) are therefore
+// as high as the slide area, with the content centered inside. Not in scroll view,
+// which has its own layout.
+.reveal-viewport:not(.reveal-scroll) .slides section.center.letterbox-filled {
+  top: 0 !important;
+  height: var(--slide-height);
+  align-content: safe center;
+}
+
+html.reveal-print .reveal-viewport .slides section.center.letterbox-filled {
+  top: var(--letterbox-bleed-y) !important;
+}
+
+// A scrolling slide clips its background at the slide content, so the content scrolls
+// in its own element instead
+.reveal .slide.scrollable.letterbox-filled {
+  overflow: visible;
+}
+
+.letterbox-scroll {
+  max-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+html.reveal-print .letterbox-scroll {
+  max-height: none;
+  overflow: visible;
+}
+
+// Buttons are centered in the bottom border. They are outside .slides, which the
+// chalkboard and notes canvases would cover; theme.html sets the slide corners and
+// scale (--letterbox-*) so they follow the slide.
+.reveal .slide-menu-button {
+  left: calc(var(--letterbox-left, 0px) + 8px * var(--letterbox-scale, 1)) !important;
+  bottom: calc(var(--letterbox-bottom, 0px) + 0.4px * var(--letterbox-scale, 1)) !important;
+  transform: scale(var(--letterbox-scale, 1));
+  transform-origin: left bottom;
+}
+
+.reveal .slide-chalkboard-buttons {
+  left: calc(var(--letterbox-left, 0px) + 12px * var(--letterbox-scale, 1)) !important;
+  bottom: calc(var(--letterbox-bottom, 0px) + 1px * var(--letterbox-scale, 1)) !important;
+  transform: scale(var(--letterbox-scale, 1));
+  transform-origin: left bottom;
+
+  &.slide-menu-offset {
+    left: calc(var(--letterbox-left, 0px) + 54px * var(--letterbox-scale, 1)) !important;
+  }
+}
+
+// Slide number: opposite corner, centered in the border
+.reveal .slide-number {
+  right: calc(var(--letterbox-right, 0px) + 8px * var(--letterbox-scale, 1)) !important;
+  bottom: calc(var(--letterbox-bottom, 0px) + 7px * var(--letterbox-scale, 1)) !important;
+  transform: scale(var(--letterbox-scale, 1));
+  transform-origin: right bottom;
+}
+
+// Quarto's logo option: bottom right of the slide, as by default, not the page
+// corner, 24px high. Like Quarto, the slide number then moves to the top.
+.reveal .slide-logo {
+  right: calc(var(--letterbox-right, 0px) + 12px * var(--letterbox-scale, 1)) !important;
+  bottom: calc(var(--letterbox-bottom, 0px) + 8px * var(--letterbox-scale, 1)) !important;
+  max-height: 24px !important;
+  margin: 0 !important;
+  transform: scale(var(--letterbox-scale, 1));
+  transform-origin: right bottom;
+}
+
+.reveal.has-logo .slide-number {
+  // left of logo-right, if there is one (--letterbox-logo-right, see logos.lua)
+  right: calc(var(--letterbox-right, 0px) + (var(--letterbox-logo-right, 0px) + 8px) * var(--letterbox-scale, 1)) !important;
+  top: calc(var(--letterbox-top, 0px) + 10px * var(--letterbox-scale, 1)) !important;
+  bottom: auto !important;
+}
+
+// Arrows: centered in the side borders; the font size scales them (em)
+.reveal .controls {
+  font-size: calc(10px * var(--letterbox-scale, 1));
+}
+
+.reveal .controls[data-controls-layout="edges"] .navigate-left {
+  left: calc(var(--letterbox-left, 0px) + (var(--letterbox-border-x) * var(--letterbox-scale, 1) - 3.6em) / 2) !important;
+}
+
+.reveal .controls[data-controls-layout="edges"] .navigate-right {
+  right: calc(var(--letterbox-right, 0px) + (var(--letterbox-border-x) * var(--letterbox-scale, 1) - 3.6em) / 2) !important;
+}
+
+// bottom-right controls: bottom right of the slide content, clear of the border
+.reveal .controls[data-controls-layout="bottom-right"] {
+  right: calc(var(--letterbox-right, 0px) + (var(--letterbox-border-x) + 12px) * var(--letterbox-scale, 1)) !important;
+  bottom: calc(var(--letterbox-bottom, 0px) + (var(--letterbox-border-y) + 12px) * var(--letterbox-scale, 1)) !important;
+}
+
+// Jump to slide (G): top left of the slide content. Auto-slide play button: in the
+// bottom border, after the menu and chalkboard buttons.
+.jump-to-slide {
+  left: calc(var(--letterbox-left, 0px) + (var(--letterbox-border-x) + 15px) * var(--letterbox-scale, 1)) !important;
+  top: calc(var(--letterbox-top, 0px) + (var(--letterbox-border-y) + 15px) * var(--letterbox-scale, 1)) !important;
+  transform: scale(var(--letterbox-scale, 1));
+  transform-origin: left top;
+}
+
+.reveal .playback {
+  left: calc(var(--letterbox-left, 0px) + 136px * var(--letterbox-scale, 1)) !important;
+  bottom: calc(var(--letterbox-bottom, 0px) + 6px * var(--letterbox-scale, 1)) !important;
+  width: 28px !important;
+  height: 28px !important;
+  transform: scale(var(--letterbox-scale, 1));
+  transform-origin: left bottom;
+}
+
+// Footer: centered in the border, between the buttons and the slide number
+.reveal .footer {
+  left: var(--letterbox-left, 0px);
+  bottom: calc(var(--letterbox-bottom, 0px) + 8.1px * var(--letterbox-scale, 1)) !important;
+  width: calc(var(--letterbox-width, 100%) / var(--letterbox-scale, 1)) !important;
+  box-sizing: border-box;
+  padding: 0 130px;
+  transform: scale(var(--letterbox-scale, 1));
+  transform-origin: left bottom;
+}
+
+@media screen and (max-width: 800px) {
+  .reveal .slide-menu-button,
+  .reveal .slide-chalkboard-buttons {
+    bottom: calc(var(--letterbox-bottom, 0px) + 8px * var(--letterbox-scale, 1)) !important;
+  }
+
+  // smaller slide number and footer
+  .reveal .slide-number {
+    bottom: calc(var(--letterbox-bottom, 0px) + 9px * var(--letterbox-scale, 1)) !important;
+  }
+
+  .reveal .footer {
+    bottom: calc(var(--letterbox-bottom, 0px) + 10.8px * var(--letterbox-scale, 1)) !important;
+  }
+
+  .reveal .slide-chalkboard-buttons.slide-menu-offset {
+    left: calc(var(--letterbox-left, 0px) + 36px * var(--letterbox-scale, 1)) !important;
+  }
+}
+
+// Padding per logo (--logo-top, --logo-side, see logos.lua). Unset, the side
+// padding is the top padding times the slide aspect ratio (--logo-aspect, from
+// Reveal's slide height / width).
+$logo-padding-top: 8px;
+
+// In the top border, so it doesn't overlap slide content
+.reveal .quarto-revealjs-letterbox-logos {
+  position: absolute;
+  top: -$border-updown-width;
+  left: -$border-leftright-width;
+  right: -$border-leftright-width;
+  height: $border-updown-width;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  pointer-events: none;
+  z-index: 1000;
+
+  .quarto-revealjs-letterbox-logo {
+    display: block;
+    margin-top: var(--logo-top, #{$logo-padding-top});
+  }
+
+  .quarto-revealjs-letterbox-logo-left {
+    margin-left: var(--logo-side, calc(var(--logo-top, #{$logo-padding-top}) * var(--logo-aspect, 1)));
+  }
+
+  .quarto-revealjs-letterbox-logo-right {
+    margin-left: auto;
+    margin-right: var(--logo-side, calc(var(--logo-top, #{$logo-padding-top}) * var(--logo-aspect, 1)));
+  }
+
+  a.quarto-revealjs-letterbox-logo {
+    pointer-events: auto;
+  }
+
+  img {
+    display: block;
+    width: auto;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    box-shadow: none;
+  }
+
+  // path-dark, on slides with a dark background color (the classes are set in logos.lua)
+  &:not(.quarto-revealjs-letterbox-logos-on-dark) .quarto-revealjs-letterbox-logo-dark,
+  &.quarto-revealjs-letterbox-logos-on-dark .quarto-revealjs-letterbox-logo-light {
+    display: none;
+  }
+
+  // Slides with header-logos=false. The logos keep their size, so the slide number
+  // next to them stays in place.
+  &.quarto-revealjs-letterbox-logos-hidden {
+    visibility: hidden;
+  }
+}
+
+.reveal .progress {
+  z-index: 100;
+  bottom: - $border-updown-width;
+  width: $slide-width !important;
+  left: -$border-leftright-width;
+}
+
+// Scroll view has its own layout: no letterbox
+.reveal-scroll {
+  &.quarto-light,
+  &.quarto-dark {
+    background-color: $body-bg;
+  }
+
+  .slides {
+    border: 0;
+    box-shadow: none;
+  }
+
+  .quarto-revealjs-letterbox-logos {
+    display: none;
+  }
+}
+
+// Print view: Reveal moves each slide into its own .pdf-page, so .slides only holds
+// the pages and must not draw the border (it shifts them onto extra pages).
+html.reveal-print .reveal .slides {
+  border: 0 !important;
+  box-shadow: none !important;
+  background: none !important;
+}
+
+// Left out in print (positioned for the screen). Logos are copied to each page (logos.lua).
+html.reveal-print .reveal {
+  .slide-menu-button,
+  .slide-chalkboard-buttons,
+  .footer,
+  .slides > .quarto-revealjs-letterbox-logos {
+    display: none !important;
+  }
+
+  .pdf-page > .quarto-revealjs-letterbox-logos {
+    top: 0;
+    left: 0;
+    right: 0;
+  }
+}
+
+// Scale each print page to the paper and center it; the browser may ignore Reveal's
+// @page size. theme.html sets the page size. tan(atan2()) divides two lengths. The
+// scale and offset are registered so they are computed on <html>, not inside the
+// zoomed page, where browsers treat vh differently.
+@property --letterbox-print-scale {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+@property --letterbox-print-offset {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@media print {
+  html.reveal-print {
+    --letterbox-print-scale: min(
+      tan(atan2(100vw, var(--letterbox-page-width))),
+      tan(atan2(100vh, var(--letterbox-page-height)))
+    );
+    // half the free paper height
+    --letterbox-print-offset: calc(
+      (100vh - var(--letterbox-page-height) * var(--letterbox-print-scale)) / 2
+    );
+  }
+
+  html.reveal-print body {
+    width: auto !important;
+    height: auto !important;
+  }
+
+  html.reveal-print .reveal .slides .pdf-page {
+    zoom: var(--letterbox-print-scale);
+    width: var(--letterbox-page-width);
+    margin: 0 auto;
+    // Vertical centering: a border, not a margin (dropped at the top of a page) or a
+    // shift (clipped by .reveal). Divided by the scale, which zoom multiplies back.
+    border-top: calc(var(--letterbox-print-offset) / var(--letterbox-print-scale)) solid transparent;
+  }
+}

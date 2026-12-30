@@ -24,3 +24,25 @@ contributes:
       fig-align: left
       date-format: "DD-MMM-YYYY"
       lightbox: auto
+    # Slides in the letterbox style, as kelp-revealjs
+    revealjs:
+      theme: [default, letterbox/letterbox.scss]
+      include-after-body: letterbox/theme.html
+      filters:
+        - letterbox/logos.lua
+      template-partials:
+        - letterbox/title-slide.html
+      revealjs-plugins:
+        - slides
+      # The logos come from logo-left and logo-right
+      logo: false
+      width: 1280
+      height: 720
+      fontsize: 26px
+      transition: fade
+      transition-speed: fast
+      slide-number: true
+      chalkboard: true
+      fig-align: left
+      df-print: kable
+      date-format: "DD-MMM-YYYY"

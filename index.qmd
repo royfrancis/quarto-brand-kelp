@@ -11,6 +11,7 @@ format: html
 - Favicon for websites
 - Light and dark mode
 - Styles for HTML documents, websites and RevealJS presentations
+- Letterbox format for RevealJS presentations
 - HTML format with shared defaults for reports and websites
 - Observable JS widgets in the style of the brand
 - Shortcodes for the current year, date and time
@@ -43,6 +44,29 @@ format: kelp-html
 ```
 
 It turns on the table of contents, section numbers, smooth scrolling, code copy buttons, wrapped code lines and lightbox for images. It also sets left-aligned figures, tables in the kable style and dates such as 05-Jan-2026. A document or project can change any of them. Pages with `format: html` are not affected.
+
+Letterbox slides have a border on a gray page, with logos at the top. To use them, set the format of the presentation:
+
+```yaml
+format: kelp-revealjs
+```
+
+This format sets the slide size, font size, transition, slide number and chalkboard. A document can change any of them. The logos and the cover image are optional:
+
+```yaml
+hero: cover.webp
+format:
+  kelp-revealjs:
+    logo-left:
+      path: logo-left.svg
+      alt: Left logo
+    logo-right:
+      path: logo-right.svg
+      path-dark: logo-right-dark.svg
+      alt: Right logo
+```
+
+The `hero` image is shown beside the title on the cover. The `path-dark` image replaces a logo on dark slides. All logo options are described in [quarto-revealjs-letterbox](https://github.com/royfrancis/quarto-revealjs-letterbox/tree/develop#options). To render a single file with `embed-resources: true`, also set `chalkboard: false`.
 
 The favicon of the brand is added to websites. Quarto also shows it in the navbar, as the small logo of the brand, in teal for light mode and olive for dark mode. On a website with only a sidebar, it takes the place of the title there. To leave it out, add `logo: false` under the existing `navbar` or `sidebar` in `_quarto.yml`. Typst PDFs show the icon on the page unless the document sets `brand: false`. To use another favicon, set `favicon` under `website`.
 

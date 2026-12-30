@@ -1,0 +1,246 @@
+<script>
+// Reveal marks slides with a dark or light background color, so that the text
+// contrasts with it. It can't do that again once the color is moved into the slide,
+// and it drops the classes when it is configured or synced. They are kept in an
+// attribute, because the scroll view replaces the slide elements.
+const letterboxContrast = ["has-dark-background", "has-light-background"];
+
+letterboxContrast.forEach(name => {
+  document.querySelectorAll(".slides section." + name).forEach(slide => {
+    slide.setAttribute("data-letterbox-contrast", name);
+  });
+});
+
+function restoreContrast() {
+  document.querySelectorAll(".slides section[data-letterbox-contrast]").forEach(slide => {
+    slide.classList.add(slide.getAttribute("data-letterbox-contrast"));
+  });
+  // the menu button and the other controls follow the current slide
+  const current = Reveal.getCurrentSlide()?.getAttribute("data-letterbox-contrast");
+  letterboxContrast.forEach(name => {
+    Reveal.getRevealElement().classList.toggle(name, name === current);
+  });
+}
+
+// Mark the slides with a background or a half image, for the scss
+document.querySelectorAll(".slides section:not(.stack)").forEach(slide => {
+  const background = slide.getAttributeNames().some(name =>
+    /^data-background(-color|-gradient|-image|-video|-iframe)?$/.test(name));
+  if (background || slide.querySelector(".image-left, .image-right")) {
+    slide.classList.add("letterbox-filled");
+  }
+});
+
+// Move the content of scrolling slides into an element that scrolls, without the
+// images that fill half of the slide. Reveal only sizes .r-stretch elements that are
+// directly in the slide. Slides with one fit without scrolling, so they are left alone.
+document.querySelectorAll(".slides section.scrollable.letterbox-filled").forEach(slide => {
+  const halfImage = ".image-left, .image-right";
+  const content = Array.from(slide.childNodes).filter(x =>
+    !(x.matches?.(halfImage) || (x.querySelector?.(halfImage) && x.textContent.trim() === "")));
+  if (content.some(x => x.matches?.(".r-stretch, .stretch"))) return;
+  const scroll = document.createElement("div");
+  scroll.setAttribute("class", "letterbox-scroll");
+  scroll.append(...content);
+  slide.prepend(scroll);
+});
+
+// Copy over the background shorthand to new div. Reveal has already copied it to
+// data-background-image if it is an image.
+document.querySelectorAll(".slides section[data-background]").forEach(x => {
+  if (x.dataset.background !== x.dataset.backgroundImage) {
+    const new_div = document.createElement("div");
+    new_div.setAttribute("class", "background-color-div");
+    new_div.style.background = x.dataset.background;
+    x.appendChild(new_div);
+  }
+  x.removeAttribute("data-background");
+});
+
+// Copy over background colors to new div
+divs = document.querySelectorAll('[data-background-color]');
+
+Array.from(divs).map(function (x) {
+  const color = x.dataset.backgroundColor;
+
+  var new_div = document.createElement('div');
+  new_div.setAttribute("class", "background-color-div");
+  new_div.style.backgroundColor = color;
+  x.appendChild(new_div);
+  x.removeAttribute("data-background-color");
+})
+
+// Copy over background gradients to new div
+Array.from(document.querySelectorAll('[data-background-gradient]')).map(function (x) {
+  var new_div = document.createElement('div');
+  new_div.setAttribute("class", "background-gradient-div");
+  new_div.style.backgroundImage = x.dataset.backgroundGradient;
+  x.appendChild(new_div);
+  x.removeAttribute("data-background-gradient");
+})
+
+// Remove background colors and gradients from backgrounds div
+Array.from(
+  document.querySelectorAll("[data-background-hash]")
+).map(function (x) {
+  x.removeAttribute("data-background-hash");
+  x.style.background = null;
+})
+</script>
+
+<script>
+// Copy over background images to new div
+divs = document.querySelectorAll('[data-background-image]');
+
+Array.from(divs).map(function (x) {
+  var new_div = document.createElement('div');
+  new_div.setAttribute("class", "background-image-div");
+
+  if (x.dataset.backgroundImage != undefined) {
+    new_div.style.backgroundImage = "url(" + JSON.stringify(x.dataset.backgroundImage.trim()) + ")";
+    x.removeAttribute("data-background-image");
+  }
+  if (x.dataset.backgroundSize != undefined) {
+    new_div.style.backgroundSize = x.dataset.backgroundSize;
+    x.removeAttribute("data-background-size");
+  }
+  if (x.dataset.backgroundPosition != undefined) {
+    new_div.style.backgroundPosition = x.dataset.backgroundPosition;
+    x.removeAttribute("data-background-position");
+  }
+  if (x.dataset.backgroundRepeat != undefined) {
+    new_div.style.backgroundRepeat = x.dataset.backgroundRepeat;
+    x.removeAttribute("data-background-repeat");
+  }
+  if (x.dataset.backgroundOpacity != undefined) {
+    new_div.style.opacity = x.dataset.backgroundOpacity;
+    x.removeAttribute("data-background-opacity");
+  }
+
+  x.appendChild(new_div);
+})
+</script>
+
+<script>
+// Move background videos and iframes into their slides
+
+// Reveal plays background videos itself, but not once they are moved into the slide
+function playBackgroundVideos() {
+  if (Reveal.getConfig().autoPlayMedia === false) return;
+  Reveal.getCurrentSlide().querySelectorAll("video.background-video-div").forEach(x => x.play().catch(() => {}));
+}
+
+// Reveal only loads the backgrounds of nearby slides, so the ones that aren't
+// loaded yet are skipped
+function moveBackgroundMedia() {
+  ["video", "iframe"].forEach(type => {
+    document.querySelectorAll(".slides section[data-background-" + type + "]").forEach(slide => {
+      const media = Reveal.getSlideBackground(slide)?.querySelector(type);
+      if (!media) return;
+      media.setAttribute("class", "background-" + type + "-div");
+      media.style.opacity = slide.dataset.backgroundOpacity ?? "";
+      if (slide.dataset.backgroundSize === "contain") media.style.objectFit = "contain";
+      slide.appendChild(media);
+      slide.removeAttribute("data-background-" + type);
+    });
+  });
+  playBackgroundVideos();
+}
+
+moveBackgroundMedia();
+Reveal.on("slidechanged", moveBackgroundMedia);
+</script>
+
+<script>
+// Clean up slide background styles
+divs = document.querySelectorAll('.slide-background-content');
+Array.from(divs).map(function (x) {
+  x.style = null;
+})
+</script>
+
+<script>
+// Move progress bar
+progress_div = document.querySelector(".progress");
+if (progress_div !== null) {
+  document.querySelector(".slides").prepend(progress_div);
+}
+</script>
+
+
+<script>
+// Reveal fits the slide without its letterbox borders into the page, so the
+// borders go off screen when the page is narrow. Set the margin so that the slide
+// including its borders fits instead. Print view sizes its pages from the margin,
+// so it is left alone.
+function fitLetterboxBorders() {
+  if (Reveal.isPrintView?.() || Reveal.isScrollView?.()) return;
+  const page = Reveal.getRevealElement();
+  const size = (value, total) => String(value).endsWith("%") ? parseFloat(value) / 100 * total : value;
+  const width = size(Reveal.getConfig().width, page.offsetWidth);
+  const height = size(Reveal.getConfig().height, page.offsetHeight);
+  const style = getComputedStyle(document.documentElement);
+  const borderX = parseFloat(style.getPropertyValue("--letterbox-border-x"));
+  const borderY = parseFloat(style.getPropertyValue("--letterbox-border-y"));
+  const scale = Math.min(page.offsetWidth / width, page.offsetHeight / height);
+  const scaleWithBorders = Math.min(
+    page.offsetWidth / (width + 2 * borderX),
+    page.offsetHeight / (height + 2 * borderY)
+  );
+  const margin = 1 - scaleWithBorders / scale;
+  if (Math.abs(margin - Reveal.getConfig().margin) > 1e-4) {
+    Reveal.configure({ margin: margin });
+    restoreContrast();
+  }
+}
+
+// The chalkboard and notes canvases are drawn over .slides, so the menu,
+// chalkboard, slide number and footer can't go inside it: they would be covered when a
+// canvas is open. Give them the corners and scale of the slide instead (see the
+// scss). Not in print or scroll view, where Reveal lays out the pages.
+function placeButtons() {
+  if (Reveal.isPrintView?.()) return;
+  const root = document.documentElement.style;
+  if (Reveal.isScrollView?.()) {
+    ["left", "top", "right", "bottom", "width", "scale"].forEach(k => root.removeProperty("--letterbox-" + k));
+    return;
+  }
+  const rect = document.querySelector(".slides").getBoundingClientRect();
+  root.setProperty("--letterbox-left", rect.left + "px");
+  root.setProperty("--letterbox-top", rect.top + "px");
+  root.setProperty("--letterbox-right", document.documentElement.clientWidth - rect.right + "px");
+  root.setProperty("--letterbox-bottom", window.innerHeight - rect.bottom + "px");
+  root.setProperty("--letterbox-width", rect.width + "px");
+  root.setProperty("--letterbox-scale", Reveal.getScale());
+}
+
+// Pass the print page size to the scss (a page block is pdfPageHeightOffset shorter than the body)
+Reveal.on("pdf-ready", () => {
+  const root = document.documentElement.style;
+  const height = parseFloat(document.body.style.height) + (Reveal.getConfig().pdfPageHeightOffset || 0);
+  root.setProperty("--letterbox-page-width", document.body.style.width);
+  root.setProperty("--letterbox-page-height", height + "px");
+
+  // Backgrounds fill the page, which is larger than the slide by the margin
+  const slide = Reveal.getComputedSlideSize(window.innerWidth, window.innerHeight);
+  root.setProperty("--letterbox-bleed-x", (parseFloat(document.body.style.width) - slide.width) / 2 + "px");
+  root.setProperty("--letterbox-bleed-y", (parseFloat(document.body.style.height) - slide.height) / 2 + "px");
+  document.querySelectorAll(".pdf-page").forEach(page => {
+    if (parseFloat(page.style.height) > height) {
+      page.style.setProperty("--letterbox-page-full-height", page.style.height);
+    }
+  });
+});
+
+Reveal.on("ready", fitLetterboxBorders);
+Reveal.on("ready", placeButtons);
+Reveal.on("resize", fitLetterboxBorders);
+Reveal.on("resize", placeButtons);
+
+// Scroll view toggles without a resize
+new MutationObserver(() => {
+  restoreContrast();
+  fitLetterboxBorders();
+  placeButtons();
+}).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+</script>
