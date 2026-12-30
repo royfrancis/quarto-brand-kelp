@@ -6,5 +6,5 @@ toc: true
 
 ## v1.0.0
 
-- 27-Dec-2026
+- 30-Dec-2026
 - Initial release

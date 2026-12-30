@@ -359,19 +359,19 @@ The leaves are the visual signature. They grow from the bottom right corner of t
 
 ## Favicon
 
-Four leaves from the motif on a teal square, with one leaf in sand.
+Four leaves from the motif on a square in the banner color. Light mode uses teal with one leaf in sand. Dark mode uses olive with one leaf in teal-light.
 
-![](_extensions/kelp/assets/favicon.png){width=64 fig-alt="Kelp favicon, four leaves on a teal square"}
+![](_extensions/kelp/assets/favicon.png){width=64 fig-alt="Kelp favicon, four leaves on a teal square"} ![](_extensions/kelp/assets/favicon-dark.png){width=64 fig-alt="Kelp favicon for dark mode, four leaves on an olive square"}
 
-- It shows in the browser tab of every page of a website, presentations included.
-- It is also the small logo of the brand, which Quarto shows in the navbar and on Typst PDFs.
+- The teal version shows in the browser tab of every page of a website in both modes, presentations included.
+- It is also the small logo of the brand, which Quarto shows in the navbar and on Typst PDFs. The navbar follows the light or dark mode.
 - A website with its own favicon keeps it.
 
 ## Components
 
-Buttons and badges are tints of the banner color, so they turn from teal to olive in dark mode.
+Buttons and badges are tints of the banner color, so they turn from teal to olive in dark mode. The tints fade towards the page, to white in light mode and to dark in dark mode. A button without a color class looks like the primary one.
 
-[Primary]{.btn .btn-primary} [Secondary]{.btn .btn-secondary} [Tertiary]{.btn .btn-tertiary} [Default]{.btn}
+[Primary]{.btn .btn-primary} [Secondary]{.btn .btn-secondary} [Tertiary]{.btn .btn-tertiary}
 
 [Primary]{.badge .badge-primary} [Secondary]{.badge .badge-secondary} [Tertiary]{.badge .badge-tertiary} [Default]{.badge}
 
@@ -429,7 +429,7 @@ Aim for at least 4.5:1 for normal text, the WCAG AA level. Deep colors belong on
 </div>
 ```
 
-White text on secondary buttons and badges reaches only 3.4:1 in light mode and 3.2:1 in dark mode. Choose primary or tertiary when the label has to be easy to read.
+White text on secondary buttons and badges reaches only 3.4:1 in light mode. Choose primary or tertiary when the label has to be easy to read.
 
 ## Using the colors
 

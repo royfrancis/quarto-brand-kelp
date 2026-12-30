@@ -16,8 +16,13 @@ logo:
     favicon:
       path: assets/favicon.png
       alt: Kelp
-  # Quarto takes the website favicon from the small logo
-  small: favicon
+    favicon-dark:
+      path: assets/favicon-dark.png
+      alt: Kelp
+  # Quarto takes the website favicon from the light small logo
+  small:
+    light: favicon
+    dark: favicon-dark
 
 color:
   palette:
@@ -312,35 +317,32 @@ defaults:
       }
       main .blockquote > :last-child { margin-bottom: 0; }
 
-      /* Buttons, badges and alerts */
+      /* Buttons, badges and alerts. A button without a color class looks like the primary one */
       main .btn:where(:not([class*="btn-outline"], .btn-link)) { --bs-btn-border-color: #{$border-color}; }
-      /* A button without a color class gets a stronger outline and a light tint on hover, and a deeper tint when pressed */
-      main .btn:where(:not([class*="btn-outline"], .btn-link, .btn-primary, .btn-secondary, .btn-tertiary, .btn-success, .btn-info, .btn-warning, .btn-danger, .btn-light, .btn-dark)) {
-        --bs-btn-hover-color: #{$body-color};
-        --bs-btn-hover-bg: #{rgba($secondary, 0.14)};
-        --bs-btn-hover-border-color: #{$secondary};
-        --bs-btn-active-color: #{$body-color};
-        --bs-btn-active-bg: #{rgba($secondary, 0.26)};
-        --bs-btn-active-border-color: #{$secondary};
-        --bs-btn-disabled-color: #{$body-color};
-        --bs-btn-disabled-border-color: #{$border-color};
-      }
       main .btn { --bs-btn-border-radius: 0.4em; } /* scales with button size */
       main p > .btn { margin-block: 0.2rem; }
       .btn-xs { --bs-btn-padding-y: 0.1rem; --bs-btn-padding-x: 0.5rem; --bs-btn-font-size: 0.75rem; }
       .badge:not([class*="bg-"]) { color: $body-color; background-color: $border-color; }
-      /* Primary to tertiary are fading tints of the banner colour, with light text except on the lightest */
+      /* Primary to tertiary are tints of the banner colour that fade towards the page, with light text except on the lightest */
       $tones: (
         "primary": ($banner, $brand-white),
         "secondary": (mix($brand-white, $banner, 25%), $brand-white),
         "tertiary": (mix($brand-white, $banner, 75%), $brand-slate-900)
       );
+      @if lightness($body-bg) < 50% {
+        $tones: (
+          "primary": ($banner, $brand-slate-50),
+          "secondary": (mix($body-bg, $banner, 50%), $leaf),
+          "tertiary": (mix($body-bg, $banner, 80%), $body-color)
+        );
+      }
       $colors: ("primary": $primary, "secondary": $secondary, "tertiary": $tertiary, "success": $success, "info": $info, "warning": $warning, "danger": $danger);
       @each $name, $color in $colors {
         $tone: map-get($tones, $name);
         $fill: if($tone, nth($tone, 1), $color);
         $ink: if($tone, nth($tone, 2), color-contrast($color));
-        main .btn-#{$name} {
+        $plain: if($name == "primary", ', main .btn:not([class*="btn-outline"], .btn-link, .btn-secondary, .btn-tertiary, .btn-success, .btn-info, .btn-warning, .btn-danger, .btn-light, .btn-dark)', "");
+        main .btn-#{$name}#{$plain} {
           @include button-variant($fill, $fill, $ink);
           --bs-btn-hover-color: #{$ink};
           --bs-btn-active-color: #{$ink};
@@ -434,9 +436,6 @@ defaults:
         [multiple] option:checked { -webkit-text-fill-color: color-contrast($primary); background: linear-gradient($primary, $primary); }
         textarea { @extend .form-control; }
         button:not([class]), form[class] button { @extend .btn; }
-        form[class] .btn.btn-quarto[class] {
-          @include button-variant(transparent, $border-color, $body-color, rgba($secondary, 0.14), $secondary, $body-color, rgba($secondary, 0.26), $secondary, $body-color, transparent, $border-color, $body-color);
-        }
         table { @extend .table; }
         /* Tables keep the row height that Observable uses to fit the number of rows */
         form[class*="table"] {

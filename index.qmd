@@ -35,7 +35,7 @@ To turn the brand off for a single page, add this to the page:
 brand: false
 ```
 
-The favicon of the brand is added to websites. Quarto also shows it in the navbar, as the small logo of the brand. On a website with only a sidebar, it takes the place of the title there. To leave it out, add `logo: false` under the existing `navbar` or `sidebar` in `_quarto.yml`. Typst PDFs show the icon on the page unless the document sets `brand: false`. To use another favicon, set `favicon` under `website`.
+The favicon of the brand is added to websites. Quarto also shows it in the navbar, as the small logo of the brand, in teal for light mode and olive for dark mode. On a website with only a sidebar, it takes the place of the title there. To leave it out, add `logo: false` under the existing `navbar` or `sidebar` in `_quarto.yml`. Typst PDFs show the icon on the page unless the document sets `brand: false`. To use another favicon, set `favicon` under `website`.
 
 To update the extension to the latest version, run:
 
