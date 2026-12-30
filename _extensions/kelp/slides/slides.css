@@ -33,7 +33,11 @@
   .v-bottom { justify-content: flex-end; }
   pre { width: auto; font-size: 0.62em; }
   pre > code { max-height: 560px; }
+  pre:not(.sourceCode) > code { background: transparent; }
   :is(div.sourceCode, pre:not(.sourceCode)) { margin-block: 0.5em; }
+  /* Quarto colors inline code on slides with their own background, but leaves the panel behind it */
+  .has-dark-background :not(pre) > code { color: var(--brand-sand); background: var(--brand-graphite); }
+  .has-light-background :not(pre) > code { color: var(--brand-amber); background: var(--brand-slate-100); }
   kbd { font-size: 0.75em; padding: 0.1em 0.4em; }
   table { font-size: 0.8em; }
   blockquote {
@@ -77,7 +81,11 @@
   .callout-caution { --type: var(--brand-amber); --icon: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" height="16" width="16" viewBox="0 0 512 512"><path d="M256 32c14.2 0 27.3 7.5 34.5 19.8l216 368c7.3 12.4 7.3 27.7 .2 40.1S486.3 480 472 480H40c-14.3 0-27.6-7.7-34.7-20.1s-7-27.8 .2-40.1l216-368C228.7 39.5 241.8 32 256 32zm0 128c-13.3 0-24 10.7-24 24V296c0 13.3 10.7 24 24 24s24-10.7 24-24V184c0-13.3-10.7-24-24-24zm32 224a32 32 0 1 0 -64 0 32 32 0 1 0 64 0z"/></svg>'); }
   .callout-warning { --type: var(--brand-sand); --icon: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" height="16" width="16" viewBox="0 0 512 512"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zm0-384c13.3 0 24 10.7 24 24V264c0 13.3-10.7 24-24 24s-24-10.7-24-24V152c0-13.3 10.7-24 24-24zM224 352a32 32 0 1 1 64 0 32 32 0 1 1 -64 0z"/></svg>'); }
   .callout.callout:is(.callout-style-default, .callout-style-simple) { border: 1px solid rgb(100 116 139 / 0.3); border-radius: 6px; }
-  .callout.callout-style-default div.callout-title.callout-title { color: var(--r-main-color); background: color-mix(in srgb, var(--type) 20%, var(--r-background-color)); }
+  .callout.callout-style-default div.callout-title.callout-title { color: var(--callout-text, var(--r-main-color)); background: color-mix(in srgb, var(--type) 20%, var(--callout-base, var(--r-background-color))); }
+  .callout.callout-style-default .callout-title.callout-title p { color: inherit; }
+  /* Callout titles follow slides with their own background */
+  .has-light-background { --callout-base: var(--brand-white); --callout-text: var(--brand-slate-900); }
+  .has-dark-background { --callout-base: var(--brand-charcoal); --callout-text: var(--brand-slate-200); }
   .callout.callout .callout-icon::before { background: currentcolor; mask: var(--icon) 0 0 / 1.25em 1.25em no-repeat; }
 
   :where(.observablehq button) { background: transparent; }
