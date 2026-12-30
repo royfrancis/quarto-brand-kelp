@@ -467,6 +467,10 @@ defaults:
         width: 1280
         height: 720
         fontsize: 26px
+        transition: fade
+        # Quarto reads these two from a brand only in camel case. Documents use the usual names with hyphens
+        slideNumber: true
+        transitionSpeed: fast
         title-slide-attributes:
           data-background-color: "#0f766e"
         revealjs-plugins:

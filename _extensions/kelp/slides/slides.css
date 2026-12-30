@@ -189,3 +189,12 @@
     color-scheme: light;
   }
 }
+
+.reveal .slide-number { font-family: var(--r-main-font); }
+.reveal .slide-number a { text-decoration: none; }
+html:not(.reveal-print) .reveal.has-dark-background :is(.slide-number, .slide-number a),
+html.reveal-print .pdf-page:has(> .has-dark-background) :is(.slide-number, .slide-number a) { color: rgb(255 255 255 / 0.75) !important; }
+.reveal.has-dark-background :is(.slide-menu-button, .slide-chalkboard-buttons) { filter: brightness(0) invert(0.85); }
+/* Dark numbers on light slides in dark decks. In print, each page follows its own slide */
+html:not(.reveal-print) .quarto-dark .reveal.has-light-background :is(.slide-number, .slide-number a),
+html.reveal-print .quarto-dark .pdf-page:has(> .has-light-background) :is(.slide-number, .slide-number a) { color: rgb(0 0 0 / 0.7) !important; }
