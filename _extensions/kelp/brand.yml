@@ -461,9 +461,6 @@ defaults:
       html:
         title-block-banner: true
         fig-align: left
-        highlight-style:
-          light: arrow
-          dark: nord
       revealjs:
         # Quarto would otherwise use the small logo here
         logo: false
