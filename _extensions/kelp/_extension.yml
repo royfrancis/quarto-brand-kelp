@@ -1,7 +1,7 @@
 title: Kelp
 author: Roy Francis
 version: 1.0.0
-quarto-required: ">=1.8.0"
+quarto-required: ">=1.8.25"
 contributes:
   metadata:
     project:
@@ -10,3 +10,17 @@ contributes:
     - shortcodes.lua
   revealjs-plugins:
     - slides
+  formats:
+    # Pages with shared defaults, as kelp-html
+    html:
+      title-block-banner: true
+      toc: true
+      toc-depth: 4
+      number-sections: true
+      smooth-scroll: true
+      code-copy: true
+      code-overflow: wrap
+      df-print: kable
+      fig-align: left
+      date-format: "DD-MMM-YYYY"
+      lightbox: auto

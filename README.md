@@ -13,12 +13,13 @@ A Quarto extension to add shared colors, fonts and light and dark mode to Quarto
 - Favicon for websites
 - Light and dark mode
 - Styles for HTML documents, websites and RevealJS presentations
+- HTML format with shared defaults for reports and websites
 - Observable JS widgets in the style of the brand
 - Shortcodes for the current year, date and time
 
 ## Install
 
-- Requires Quarto >= 1.8.0
+- Requires Quarto >= 1.8.25
 - In the root of the Quarto project (a `_quarto.yml` file is required), run in the terminal:
 
 ```bash
@@ -34,6 +35,14 @@ To turn the brand off for a single page, add this to the page:
 ```yaml
 brand: false
 ```
+
+Pages can use a format with shared defaults:
+
+```yaml
+format: kelp-html
+```
+
+It turns on the table of contents, section numbers, smooth scrolling, code copy buttons, wrapped code lines and lightbox for images. It also sets left-aligned figures, tables in the kable style and dates such as 05-Jan-2026. A document or project can change any of them. Pages with `format: html` are not affected.
 
 The favicon of the brand is added to websites. Quarto also shows it in the navbar, as the small logo of the brand, in teal for light mode and olive for dark mode. On a website with only a sidebar, it takes the place of the title there. To leave it out, add `logo: false` under the existing `navbar` or `sidebar` in `_quarto.yml`. Typst PDFs show the icon on the page unless the document sets `brand: false`. To use another favicon, set `favicon` under `website`.
 
