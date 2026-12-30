@@ -4,7 +4,7 @@ return {
     return os.date("%Y")
   end,
   ['current_date'] = function()
-    return os.date("%d-%m-%Y")
+    return os.date("%d-%b-%Y")
   end,
   ['current_time'] = function()
     return os.date("%H:%M:%S")

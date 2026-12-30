@@ -50,7 +50,7 @@ For examples, see the [documentation](https://royfrancis.github.io/quarto-brand-
 | Shortcode | Output |
 |---|---|
 | `{{< current_year >}}` | Year, such as 2026 |
-| `{{< current_date >}}` | Date as DD-MM-YYYY |
+| `{{< current_date >}}` | Date as DD-MMM-YYYY |
 | `{{< current_time >}}` | Time as HH:MM:SS |
 
 ## Size limit on Linux

@@ -50,5 +50,5 @@ See the [Report](report/index.qmd) and [Slides](slides/index.qmd) for examples.
 | Shortcode | Output |
 |---|---|
 | `{{{< current_year >}}}` | Year, such as 2026 |
-| `{{{< current_date >}}}` | Date as DD-MM-YYYY |
+| `{{{< current_date >}}}` | Date as DD-MMM-YYYY |
 | `{{{< current_time >}}}` | Time as HH:MM:SS |
