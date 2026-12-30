@@ -218,13 +218,13 @@ Content for `Tab B`.
 ::: {.columns}
 ::: {.column width="60%"}
 
-ABCDEFGHIJKLMNOPQRSTUYWXYZÅÄÖ
+ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ
 
 abcdefghijklmnopqrstuvwxyzåäö
 
 0123456789
 
-!"#%&/()$@*^~<>-:;,_±|?+=
+!"#%&/()$\@*^~<>-:;,_±|?+=
 
 `This is **bold**` produces **bold** text
 
