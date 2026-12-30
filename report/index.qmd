@@ -1103,6 +1103,263 @@ digraph G {
 
 Diagrams are described [here](https://quarto.org/docs/authoring/diagrams.html).
 
+## Observable JS
+
+Quarto can run [Observable JS](https://quarto.org/docs/interactive/ojs/) in a page. Below are the widgets of [Observable Inputs](https://observablehq.com/documentation/inputs/overview). They take the form styles of Bootstrap and the colors of the brand, in light and dark mode. The value of a widget is shown below it.
+
+### Buttons
+
+#### Single
+
+```{ojs}
+viewof clicks = Inputs.button("Click me", {label: "Button"})
+clicks
+```
+
+#### Group
+
+```{ojs}
+viewof counter = Inputs.button([
+  ["Increase", value => value + 1],
+  ["Decrease", value => value - 1],
+  ["Reset", () => 0]
+], {label: "Counter", value: 0})
+counter
+```
+
+#### Disabled
+
+```{ojs}
+Inputs.button("Click me", {label: "Button", disabled: true})
+```
+
+### Choices
+
+#### Toggle
+
+```{ojs}
+viewof active = Inputs.toggle({label: "Active", value: true})
+active
+```
+
+#### Checkbox
+
+```{ojs}
+viewof colors = Inputs.checkbox(["teal", "amber", "sky", "rose"], {label: "Colors", value: ["teal", "sky"]})
+colors
+```
+
+#### Radio
+
+```{ojs}
+viewof color = Inputs.radio(["teal", "amber", "sky", "rose"], {label: "Color", value: "teal"})
+color
+```
+
+#### Select
+
+```{ojs}
+viewof species = Inputs.select(["Adelie", "Chinstrap", "Gentoo"], {label: "Species", value: "Gentoo"})
+species
+```
+
+#### Multiple select
+
+```{ojs}
+viewof islands = Inputs.select(["Biscoe", "Dream", "Torgersen"], {label: "Islands", multiple: true, value: ["Dream"]})
+islands
+```
+
+#### Disabled
+
+```{ojs}
+Inputs.toggle({label: "Active", value: true, disabled: true})
+Inputs.checkbox(["teal", "amber"], {label: "Colors", value: ["teal"], disabled: true})
+Inputs.radio(["teal", "amber"], {label: "Color", value: "teal", disabled: ["amber"]})
+Inputs.select(["Adelie", "Chinstrap"], {label: "Species", disabled: true})
+```
+
+### Numbers
+
+#### Range
+
+```{ojs}
+viewof size = Inputs.range([0, 100], {label: "Size", step: 1, value: 40})
+size
+```
+
+#### Number
+
+```{ojs}
+viewof amount = Inputs.number([0, 10], {label: "Amount", step: 0.5, value: 2.5})
+amount
+```
+
+#### Disabled
+
+```{ojs}
+Inputs.range([0, 100], {label: "Size", value: 40, disabled: true})
+```
+
+### Text
+
+#### Single line
+
+```{ojs}
+viewof name = Inputs.text({label: "Name", placeholder: "Enter a name"})
+name
+```
+
+#### Suggestions
+
+```{ojs}
+viewof city = Inputs.text({label: "City", placeholder: "Choose or type", datalist: ["Gothenburg", "Lund", "Stockholm", "Uppsala"]})
+city
+```
+
+#### Submit button
+
+```{ojs}
+viewof title = Inputs.text({label: "Title", value: "Edit me", submit: true})
+title
+```
+
+#### Email, phone, URL and password
+
+```{ojs}
+Inputs.email({label: "Email", placeholder: "name@example.com"})
+Inputs.tel({label: "Phone", placeholder: "Phone number"})
+Inputs.url({label: "URL", placeholder: "https://example.com/"})
+Inputs.password({label: "Password", value: "example"})
+```
+
+#### Text area
+
+```{ojs}
+viewof notes = Inputs.textarea({label: "Notes", placeholder: "Write a few lines", rows: 3, submit: true})
+notes
+```
+
+#### Disabled and read-only
+
+```{ojs}
+Inputs.text({label: "Disabled", value: "Cannot be used", disabled: true})
+Inputs.text({label: "Read-only", value: "Cannot be edited", readonly: true})
+Inputs.textarea({label: "Disabled", value: "Cannot be used", disabled: true})
+```
+
+### Dates, colors and files
+
+#### Date
+
+```{ojs}
+viewof day = Inputs.date({label: "Date", value: "2026-01-15"})
+day
+```
+
+#### Date and time
+
+```{ojs}
+viewof moment = Inputs.datetime({label: "Date and time", value: "2026-01-15T12:00"})
+moment
+```
+
+#### Color
+
+```{ojs}
+viewof fill = Inputs.color({label: "Fill", value: "#0f766e"})
+fill
+```
+
+#### File
+
+```{ojs}
+viewof upload = Inputs.file({label: "File"})
+upload
+```
+
+#### Disabled
+
+```{ojs}
+Inputs.date({label: "Date", value: "2026-01-15", disabled: true})
+Inputs.color({label: "Fill", value: "#0f766e", disabled: true})
+Inputs.file({label: "File", disabled: true})
+```
+
+### Tables
+
+```{ojs}
+//| echo: false
+penguins = [
+  {species: "Adelie", island: "Torgersen", bill: 39.1, mass: 3750},
+  {species: "Adelie", island: "Dream", bill: 37.2, mass: 3900},
+  {species: "Adelie", island: "Biscoe", bill: 37.8, mass: 3400},
+  {species: "Chinstrap", island: "Dream", bill: 46.5, mass: 3500},
+  {species: "Chinstrap", island: "Dream", bill: 50.0, mass: 3900},
+  {species: "Chinstrap", island: "Dream", bill: 51.3, mass: 3650},
+  {species: "Gentoo", island: "Biscoe", bill: 46.1, mass: 4500},
+  {species: "Gentoo", island: "Biscoe", bill: 50.0, mass: 5700},
+  {species: "Gentoo", island: "Biscoe", bill: 48.7, mass: 4450}
+]
+```
+
+#### Search and table
+
+Search filters the rows of the table. Click a column name to sort by it.
+
+```{ojs}
+viewof found = Inputs.search(penguins, {label: "Search", placeholder: "Search penguins"})
+viewof chosen = Inputs.table(found, {rows: 6})
+chosen.length
+```
+
+#### Single row
+
+```{ojs}
+viewof row = Inputs.table(penguins, {multiple: false, value: penguins[1], rows: 4})
+row
+```
+
+### Combined form
+
+```{ojs}
+viewof settings = Inputs.form({
+  species: Inputs.select(["Adelie", "Chinstrap", "Gentoo"], {label: "Species"}),
+  size: Inputs.range([1, 10], {label: "Size", step: 1, value: 5}),
+  labels: Inputs.toggle({label: "Labels", value: true})
+})
+settings
+```
+
+### HTML elements
+
+Elements written by hand look the same as the widgets.
+
+```{ojs}
+html`<input type="text" placeholder="Text">`
+html`<input type="range">`
+html`<select><option>First</option><option>Second</option></select>`
+html`<label><input type="checkbox" checked> Checkbox</label>`
+html`<button>Button</button>`
+html`<button class="btn btn-secondary">Secondary</button>`
+html`<button class="btn btn-outline-primary">Outline</button>`
+```
+
+### Plot
+
+Point at a dot to see the tooltip.
+
+```{ojs}
+viewof radius = Inputs.range([2, 12], {label: "Dot size", step: 1, value: 6})
+Plot.plot({
+  grid: true,
+  color: {legend: true, range: ["var(--bs-primary)", "var(--bs-info)", "var(--bs-danger)"]},
+  marks: [
+    Plot.dot(penguins, {x: "bill", y: "mass", fill: "species", r: radius, tip: true})
+  ]
+})
+```
+
 ## Icons
 
 ### Bootstrap Icons

@@ -170,6 +170,14 @@ defaults:
       accordion-button-active-bg: "mix($body-bg, $primary, 85%)"
       accordion-button-active-color: "$body-color"
       accordion-icon-active-color: "$body-color"
+      form-select-indicator-color: "$body-color"
+      form-check-input-border: "1px solid $secondary"
+      form-range-track-bg: "$border-color"
+      form-range-thumb-disabled-bg: "$secondary"
+      form-file-button-bg: "$light"
+      form-file-button-hover-bg: "$border-color"
+      input-disabled-bg: "$light"
+      input-placeholder-color: "$secondary"
       list-group-action-color: "$body-color"
       mermaid-edge-color: "$primary"
       mermaid-node-fg-color: "$body-color"
@@ -409,6 +417,38 @@ defaults:
 
       /* Code blocks inside lists and tables have no inline code background */
       pre.sourceCode code.sourceCode { background-color: transparent; }
+
+      /* Observable widgets take the Bootstrap form styles. The doubled class outranks the styles that Observable adds later */
+      .observablehq.observablehq {
+        color-scheme: if(lightness($body-bg) < 50%, dark, light);
+        form { --label-width: 9rem; margin-block: 0.5rem; font: inherit; }
+        form:not([class*="textarea"]) { --input-width: 21rem; }
+        form > label { padding-block: $input-padding-y; }
+        input:not([type="range"], [type="checkbox"], [type="radio"]) { @extend .form-control; }
+        [type^="date"] { height: auto; }
+        [type="color"] { @extend .form-control-color; }
+        [type="range"] { @extend .form-range; }
+        :is([type="checkbox"], [type="radio"]) { @extend .form-check-input; }
+        select { @extend .form-select; }
+        /* The gradient covers the gray that browsers add to a selected option */
+        [multiple] option:checked { -webkit-text-fill-color: color-contrast($primary); background: linear-gradient($primary, $primary); }
+        textarea { @extend .form-control; }
+        button:not([class]), form[class] button { @extend .btn; }
+        form[class] .btn.btn-quarto[class] {
+          @include button-variant(transparent, $border-color, $body-color, rgba($secondary, 0.14), $secondary, $body-color, rgba($secondary, 0.26), $secondary, $body-color, transparent, $border-color, $body-color);
+        }
+        table { @extend .table; }
+        /* Tables keep the row height that Observable uses to fit the number of rows */
+        form[class*="table"] {
+          font-size: 0.85em;
+          tr > * { padding-block: 0.15em; line-height: 1.2; border-color: $border-color; }
+          tr > :first-child { width: 2.25rem; }
+          input { margin-block: 0; }
+          input:disabled { opacity: 0; }
+        }
+        [class^="plot-"] { font-family: inherit; background: none; }
+        [aria-label="tip"] { fill: $body-bg; }
+      }
 
       /* Wide content stays inside its box on small screens */
       .grid > * { min-width: 0; }

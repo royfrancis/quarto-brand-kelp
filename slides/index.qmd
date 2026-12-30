@@ -825,6 +825,72 @@ flowchart LR
   C --> E[Result two]
 ```
 
+## Observable JS • Inputs
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+```{ojs}
+Inputs.button("Click me", {label: "Button"})
+Inputs.toggle({label: "Active", value: true})
+Inputs.checkbox(["teal", "amber"], {label: "Colors", value: ["teal"]})
+Inputs.radio(["teal", "amber"], {label: "Color", value: "teal"})
+Inputs.select(["Adelie", "Chinstrap", "Gentoo"], {label: "Species"})
+Inputs.select(["Biscoe", "Dream", "Torgersen"], {label: "Islands", multiple: true, value: ["Dream"]})
+Inputs.range([0, 100], {label: "Size", step: 1, value: 40})
+```
+
+:::
+
+::: {.column width="50%"}
+
+```{ojs}
+Inputs.text({label: "Name", placeholder: "Enter a name"})
+Inputs.text({label: "Title", value: "Edit me", submit: true})
+Inputs.text({label: "Disabled", value: "Cannot be used", disabled: true})
+Inputs.textarea({label: "Notes", placeholder: "Write a few lines", rows: 2})
+Inputs.date({label: "Date", value: "2026-01-15"})
+Inputs.color({label: "Fill", value: "#0f766e"})
+Inputs.file({label: "File"})
+```
+
+:::
+
+::::
+
+## Observable JS • Table and plot
+
+```{ojs}
+penguins = [
+  {species: "Adelie", island: "Torgersen", bill: 39.1, mass: 3750},
+  {species: "Adelie", island: "Dream", bill: 37.2, mass: 3900},
+  {species: "Chinstrap", island: "Dream", bill: 46.5, mass: 3500},
+  {species: "Chinstrap", island: "Dream", bill: 51.3, mass: 3650},
+  {species: "Gentoo", island: "Biscoe", bill: 46.1, mass: 4500},
+  {species: "Gentoo", island: "Biscoe", bill: 50.0, mass: 5700}
+]
+```
+
+```{ojs}
+viewof chosen = Inputs.table(penguins, {rows: 4})
+```
+
+```{ojs}
+Plot.plot({
+  width: 1000,
+  height: 300,
+  grid: true,
+  style: {fontSize: "16px"},
+  marginLeft: 60,
+  marginBottom: 40,
+  color: {legend: true, range: ["var(--brand-teal)", "var(--brand-amber)", "var(--brand-rose)"]},
+  marks: [
+    Plot.dot(chosen, {x: "bill", y: "mass", fill: "species", r: 8, tip: true})
+  ]
+})
+```
+
 ## Colorful {background-color="#ABEBC6"}
 
 `## Colorful {background-color="#ABEBC6"}`

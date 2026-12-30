@@ -44,8 +44,8 @@
     border-left: 0.2rem solid var(--brand-teal);
     border-radius: 0 6px 6px 0;
   }
-  :is(.btn, .badge) { display: inline-block; font-weight: 600; }
-  .btn { padding: 0.4em 1em; font-size: 0.8em; line-height: 1.4; border: 1px solid; border-radius: 0.4em; }
+  :is(.btn, .badge, :where(.observablehq button:not([class]))) { display: inline-block; font-weight: 600; }
+  :is(.btn, :where(.observablehq button:not([class]))) { padding: 0.4em 1em; font-size: 0.8em; line-height: 1.4; border: 1px solid; border-radius: 0.4em; }
   .badge { padding: 0.35em 0.65em; font-size: 0.65em; line-height: 1; vertical-align: 0.15em; background: rgb(100 116 139 / 0.3); border-radius: 0.35em; }
   :is(.btn, .badge) a { color: inherit; text-decoration: none; }
   :is(.btn-primary, .badge-primary) { color: var(--brand-white); background: var(--brand-teal); }
@@ -62,4 +62,106 @@
   .callout.callout:is(.callout-style-default, .callout-style-simple) { border: 1px solid rgb(100 116 139 / 0.3); border-radius: 6px; }
   .callout.callout-style-default div.callout-title.callout-title { color: var(--r-main-color); background: color-mix(in srgb, var(--type) 20%, var(--r-background-color)); }
   .callout.callout .callout-icon::before { background: currentcolor; mask: var(--icon) 0 0 / 1.25em 1.25em no-repeat; }
+
+  :where(.observablehq button) { background: transparent; }
+  /* Observable widgets, in the look that the brand gives them on websites */
+  .observablehq {
+    --field: var(--quarto-body-bg);
+    --field-text: var(--quarto-body-color);
+    --field-muted: color-mix(in srgb, var(--field-text) 8%, var(--field));
+    --field-hint: color-mix(in srgb, var(--field-text) 65%, var(--field));
+    --field-line: rgb(100 116 139 / 0.3);
+    --field-radius: 6px;
+    --accent: var(--brand-teal);
+    --accent-text: var(--brand-white);
+    --check: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="m6 10 3 3 6-6"/></svg>');
+    --dash: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path fill="none" stroke="white" stroke-linecap="round" stroke-width="3" d="M6 10h8"/></svg>');
+    --dot: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 8 8"><circle r="2" fill="white"/></svg>');
+    form { --label-width: 8em; --input-width: 19em; margin-block: 0.4em; font: inherit; font-size: 0.8em; }
+    form[class*="textarea"] { --input-width: 26em; }
+    form > label { padding-block: 0.35em; }
+    > :is(input, select, textarea, button) { font: inherit; font-size: 0.8em; }
+    button:disabled { opacity: 0.65; pointer-events: none; }
+    button.btn { font-size: 1em; }
+    > button.btn { font-size: 0.8em; }
+    button:is(:not([class]), .btn-quarto):hover { background: rgb(100 116 139 / 0.14); }
+    :is(input:not([type="range"], [type="checkbox"], [type="radio"]), select, textarea) {
+      box-sizing: border-box;
+      height: auto;
+      padding: 0.3em 0.6em;
+      color: var(--field-text);
+      line-height: 1.4;
+      background-color: var(--field);
+      border: 1px solid var(--field-line);
+      border-radius: var(--field-radius);
+      &:focus { border-color: color-mix(in srgb, var(--accent) 50%, white); outline: 0; box-shadow: 0 0 0 0.2em color-mix(in srgb, var(--accent) 25%, transparent); }
+      &:disabled { background-color: var(--field-muted); opacity: 1; }
+      &::placeholder { color: var(--field-hint); opacity: 1; }
+    }
+    input[type="color"] { height: 2em; }
+    input[type="file"]::file-selector-button { margin: -0.3em 0.6em -0.3em -0.6em; padding: 0.3em 0.6em; color: inherit; font: inherit; background: var(--field-muted); border: 0; border-right: 1px solid var(--field-line); }
+    :is([type="checkbox"], [type="radio"]) {
+      width: 1em;
+      height: 1em;
+      appearance: none;
+      background: var(--field) center / contain no-repeat;
+      border: 1px solid var(--field-hint);
+      border-radius: 0.25em;
+      &:is(:checked, :indeterminate) { background-color: var(--accent); border-color: var(--accent); }
+      &:checked { background-image: var(--check); }
+      &:indeterminate { background-image: var(--dash); }
+      &:disabled { opacity: 0.5; }
+    }
+    [type="radio"] { border-radius: 50%; }
+    [type="radio"]:checked { background-image: var(--dot); }
+    [type="radio"]:indeterminate { background: var(--field); border-color: var(--field-hint); }
+    [type="range"] {
+      height: 1em;
+      appearance: none;
+      background: linear-gradient(var(--field-line), var(--field-line)) center / 100% 0.4em no-repeat;
+      border-radius: 1em;
+      &::-webkit-slider-thumb { width: 1em; height: 1em; appearance: none; background: var(--accent); border-radius: 50%; }
+      &::-moz-range-thumb { width: 1em; height: 1em; background: var(--accent); border: 0; border-radius: 50%; }
+      &:disabled::-webkit-slider-thumb { background: var(--field-hint); }
+      &:disabled::-moz-range-thumb { background: var(--field-hint); }
+    }
+    :is([type="checkbox"], [type="radio"], [type="range"]):focus-visible { outline: 0.2em solid color-mix(in srgb, var(--accent) 40%, transparent); }
+    /* The gradient covers the gray that browsers add to a selected option */
+    [multiple] option:checked { -webkit-text-fill-color: var(--accent-text); background: linear-gradient(var(--accent), var(--accent)); }
+    /* Zoom keeps the row height that Observable uses to fit the number of rows */
+    form[class*="table"] {
+      box-sizing: border-box;
+      font-size: 14px;
+      zoom: 1.5;
+      table { width: 100%; }
+      tr > :is(th, td) { padding-block: 2.8px; line-height: 1.2; border-color: var(--field-line); }
+      thead th { background: var(--field); }
+      tr > :first-child { width: 2em; }
+      input { margin-block: 0; }
+      input:disabled { opacity: 0; }
+    }
+    [class^="plot-"] { font-family: inherit; background: none; }
+    [class*="-swatches"] { font-size: 0.6em; }
+    [aria-label="tip"] { fill: var(--field); }
+  }
+  /* Dark decks, and slides with their own background color */
+  .quarto-dark & .observablehq, .has-dark-background .observablehq {
+    --accent: var(--brand-teal-light);
+    --accent-text: var(--brand-slate-900);
+    --check: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="m6 10 3 3 6-6"/></svg>');
+    --dash: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path fill="none" stroke="black" stroke-linecap="round" stroke-width="3" d="M6 10h8"/></svg>');
+    --dot: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 8 8"><circle r="2" fill="black"/></svg>');
+    color-scheme: dark;
+  }
+  .has-dark-background .observablehq { --field: var(--brand-charcoal); --field-text: var(--brand-slate-200); }
+  .has-light-background .observablehq {
+    --field: var(--brand-white);
+    --field-text: var(--brand-slate-900);
+    --accent: var(--brand-teal);
+    --accent-text: var(--brand-white);
+    --check: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="m6 10 3 3 6-6"/></svg>');
+    --dash: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path fill="none" stroke="white" stroke-linecap="round" stroke-width="3" d="M6 10h8"/></svg>');
+    --dot: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 8 8"><circle r="2" fill="white"/></svg>');
+    color-scheme: light;
+  }
 }

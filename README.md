@@ -13,6 +13,7 @@ A Quarto extension to add shared colors, fonts and light and dark mode to Quarto
 - Favicon for websites
 - Light and dark mode
 - Styles for HTML documents, websites and RevealJS presentations
+- Observable JS widgets in the style of the brand
 - Shortcodes for the current year, date and time
 
 ## Install
