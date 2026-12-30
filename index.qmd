@@ -76,7 +76,7 @@ To update the extension to the latest version, run:
 quarto update royfrancis/quarto-brand-kelp
 ```
 
-See the [Report](report/index.qmd) and [Slides](slides/index.qmd) for examples.
+See the [Report](report/index.qmd), [Slides](slides/index.qmd) and [Letterbox slides](slides-letterbox/index.qmd) for examples.
 
 ## Shortcodes
 

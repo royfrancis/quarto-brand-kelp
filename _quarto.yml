@@ -21,9 +21,13 @@ website:
       - href: report/index.qmd
         text: Report
         aria-label: Report
-      - href: slides/index.qmd
-        text: Presentation
+      - text: Presentation
         aria-label: Presentation
+        menu:
+          - href: slides/index.qmd
+            text: Normal
+          - href: slides-letterbox/index.qmd
+            text: Letterbox
       - href: changelog.md
         text: Versions
         aria-label: Versions
