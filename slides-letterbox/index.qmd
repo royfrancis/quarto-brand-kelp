@@ -6,7 +6,7 @@ author: "Roy Francis"
 format:
   kelp-revealjs:
     logo-right:
-      path: assets/kelp.png
+      path: assets/kelp.svg
       alt: Kelp
       url: https://github.com/royfrancis/quarto-brand-kelp
 ---
@@ -67,8 +67,8 @@ Add a logo to the top corners of the slides with `logo-left` and `logo-right`. E
 format:
   kelp-revealjs:
     logo-right:
-      path: assets/kelp.png
-      path-dark: assets/kelp-dark.png
+      path: assets/kelp.svg
+      path-dark: assets/kelp-dark.svg
       alt: Kelp
       url: https://github.com/royfrancis/quarto-brand-kelp
 ```
