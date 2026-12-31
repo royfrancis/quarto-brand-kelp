@@ -1,4 +1,4 @@
-# quarto-brand-kelp <img src="_extensions/kelp/assets/favicon.png" alt="Kelp" height="40" align="right">
+# quarto-brand-kelp <img src="_extensions/kelp/assets/favicon.svg" alt="Kelp" height="40" align="right">
 
 [![deploy](https://github.com/royfrancis/quarto-brand-kelp/actions/workflows/main.yml/badge.svg)](https://github.com/royfrancis/quarto-brand-kelp/actions/workflows/main.yml)
 
@@ -68,7 +68,7 @@ format:
 
 The `hero` image is shown beside the title on the cover. The `path-dark` image replaces a logo on dark slides. All logo options are described in [quarto-revealjs-letterbox](https://github.com/royfrancis/quarto-revealjs-letterbox/tree/develop#options). To render a single file with `embed-resources: true`, also set `chalkboard: false`.
 
-The favicon of the brand is added to websites. Quarto also shows it in the navbar, as the small logo of the brand, in teal for light mode and olive for dark mode. On a website with only a sidebar, it takes the place of the title there. To leave it out, add `logo: false` under the existing `navbar` or `sidebar` in `_quarto.yml`. Typst PDFs show the icon on the page unless the document sets `brand: false`. To use another favicon, set `favicon` under `website`.
+The favicon of the brand is added to websites. Quarto also shows it in the navbar, as the small logo of the brand, in teal for light mode and olive for dark mode. On a website with only a sidebar, it takes the place of the title there. To leave it out, add `logo: false` under the existing `navbar` or `sidebar` in `_quarto.yml`. Typst PDFs show the icon on the page unless the document sets `brand: false`. The favicon is an SVG file. To use the PNG version, set `favicon: _extensions/royfrancis/kelp/assets/favicon.png` under `website`, or set the path of another favicon there.
 
 To update the extension to the latest version, run:
 

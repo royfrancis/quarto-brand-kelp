@@ -14,10 +14,10 @@ meta:
 logo:
   images:
     favicon:
-      path: assets/favicon.png
+      path: assets/favicon.svg
       alt: Kelp
     favicon-dark:
-      path: assets/favicon-dark.png
+      path: assets/favicon-dark.svg
       alt: Kelp
   # Quarto takes the website favicon from the light small logo
   small:
@@ -243,6 +243,9 @@ defaults:
 
       .navbar .nav-link.active { font-weight: 600; }
 
+      /* Small logo in the navbar. The SVG has no size of its own */
+      .navbar-logo[src*="kelp/assets/favicon"] { flex: none; width: auto; height: 24px; }
+      .navbar-brand-logo:has([src*="kelp/assets/favicon"]) { flex: none; }
       /* Small logo in the sidebar of a website without a navbar */
       .sidebar-logo[src*="kelp/assets/favicon"] { width: 3rem; }
       .nav-fixed #quarto-sidebar .sidebar-logo-link:has([src*="kelp/assets/favicon"]) { display: none; }

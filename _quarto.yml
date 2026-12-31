@@ -10,6 +10,7 @@ website:
   title: quarto-brand-kelp
   site-url: "https://royfrancis.github.io/quarto-brand-kelp/"
   description: "A brand extension for Quarto projects"
+  favicon: _extensions/kelp/assets/favicon.png
   navbar:
     right:
       - href: index.qmd

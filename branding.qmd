@@ -361,7 +361,7 @@ The leaves are the visual signature. They grow from the bottom right corner of t
 
 Four leaves from the motif on a square in the banner color. Light mode uses teal with one leaf in sand. Dark mode uses olive with one leaf in teal-light.
 
-![](_extensions/kelp/assets/favicon.png){width=64 fig-alt="Kelp favicon, four leaves on a teal square"} ![](_extensions/kelp/assets/favicon-dark.png){width=64 fig-alt="Kelp favicon for dark mode, four leaves on an olive square"}
+![](_extensions/kelp/assets/favicon.svg){width=64 fig-alt="Kelp favicon, four leaves on a teal square"} ![](_extensions/kelp/assets/favicon-dark.svg){width=64 fig-alt="Kelp favicon for dark mode, four leaves on an olive square"}
 
 - The teal version shows in the browser tab of every page of a website in both modes, presentations included.
 - It is also the small logo of the brand, which Quarto shows in the navbar and on Typst PDFs. The navbar follows the light or dark mode.
