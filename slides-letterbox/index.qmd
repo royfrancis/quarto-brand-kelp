@@ -947,6 +947,12 @@ Plot.plot({
 
 This slide has a colorful background.
 
+## Dark {background-color="#181E25"}
+
+`## Dark {background-color="#181E25"}`
+
+This slide has a dark background, so text, [links](https://quarto.org/docs/presentations/revealjs/#color-backgrounds) and `code` switch to light colors.
+
 ## Big image {background-image="assets/image.webp"}
 
 `## Big image {background-image="assets/image.webp"}`
